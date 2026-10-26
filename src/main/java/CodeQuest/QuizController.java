@@ -203,8 +203,7 @@ questions.add(Map.of(
         }
     }
 
-    @GetMapping("/level/{level}")
-   
+ 
     @GetMapping("/level/{level}")
     public List<Map<String, Object>> getQuestionsByLevel(
             @PathVariable int level) {
