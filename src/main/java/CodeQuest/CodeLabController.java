@@ -219,7 +219,7 @@ public class CodeLabController {
                             test.name(), test.hidden(), false, "Not run (time limit exceeded)",
                             test.hidden() ? null : test.input(),
                             test.hidden() ? null : test.expected(),
-                            null, 0, 0));
+                            null, null, 0, 0));
                     continue;
                 }
                 JavaExecutionService.ExecutionResult run = executionService.execute(
@@ -253,10 +253,9 @@ public class CodeLabController {
                         test.hidden() ? null : test.input(),
                         test.hidden() ? null : test.expected(),
                         test.hidden() ? null : limit(run.stdout()),
-                        test.hidden() ? null : limit(run.stderr()),
+                        run.stderr().isBlank() ? null : limit(run.stderr()),
                         timeMs,
-                        memoryKb,
-                        test.hidden() ? null : run.stderr().isBlank() ? null : limit(run.stderr())
+                        memoryKb
                 ));
             }
         } finally {
@@ -378,11 +377,6 @@ public class CodeLabController {
             String input, String expected, String actual, String runtimeError,
             long timeMs, long memoryKb
     ) {
-        // Convenience constructor used for "not run" entries.
-        TestCaseResult(String name, boolean hidden, boolean passed, String status,
-                       String input, String expected, String actual, long timeMs, long memoryKb) {
-            this(name, hidden, passed, status, input, expected, actual, null, timeMs, memoryKb);
-        }
     }
 
     public record SubmitResult(
