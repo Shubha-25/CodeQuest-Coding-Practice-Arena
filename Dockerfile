@@ -7,8 +7,8 @@ RUN mvn -B -q -DskipTests dependency:go-offline
 COPY src ./src
 RUN mvn -B -q -DskipTests package
 
-# ---- Runtime stage: small Alpine JRE image, runs as a non-root user ----
-FROM eclipse-temurin:21-jre-alpine
+# ---- Runtime stage: Alpine JDK image (needs javac for the Code Lab compiler), runs as a non-root user ----
+FROM eclipse-temurin:21-jdk-alpine
 RUN echo "os-refresh 2026-12-21" && apk upgrade --no-cache
 RUN addgroup -S app && adduser -S -G app app
 WORKDIR /app
