@@ -532,9 +532,10 @@ function checkAnswer(selected,btn){
   const buttons=[...document.querySelectorAll(".answer-btn")];
   const feedback=document.getElementById("feedback");
   buttons.forEach(b=>b.disabled=true);
-  const correct=selected===question.correctIndex;
-  buttons[question.correctIndex].classList.add("correct");
-  btn.classList.add(selected===question.correctIndex?"correct":"wrong");
+  const correctIndex=Number(question.answer);
+  const correct=selected===correctIndex;
+  if(buttons[correctIndex])buttons[correctIndex].classList.add("correct");
+  btn.classList.add(correct?"correct":"wrong");
   if(correct){
     score+=level;
     streak+=1;
@@ -562,7 +563,7 @@ function nextQuestion(){
 }
 
 function submitQuiz(){
-  const correctCount=questions.reduce((total,q,i)=>total+(submittedAnswers[i]===q.correctIndex?1:0),0);
+  const correctCount=questions.reduce((total,q,i)=>total+(submittedAnswers[i]===Number(q.answer)?1:0),0);
   const finalScore=correctCount*level;
   showResult(correctCount,questions.length,finalScore);
 }
