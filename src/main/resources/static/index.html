@@ -1332,7 +1332,415 @@ $("mentorHintSample").addEventListener("click",()=>{
 });
 
 /* =====================================================================
-   5. Tab switching (Quiz Arena / Debugging Arena / AI Coding Mentor)
+   6. New feature helpers (shared player for the new panels)
+   ===================================================================== */
+function featurePlayer(){
+  return (localStorage.getItem("codequest.player")||"").trim().slice(0,24);
+}
+
+function savePlayerEverywhere(value){
+  const clean=String(value||"").trim().slice(0,24);
+  if(clean)localStorage.setItem("codequest.player",clean);else localStorage.removeItem("codequest.player");
+  ["debugPlayer","streakPlayer","pathPlayer","codePlayer"].forEach(id=>{const el=$(id);if(el)el.value=clean;});
+  if($("debugPlayerStat"))$("debugPlayerStat").textContent=clean||"Guest";
+  if($("streakPlayerStat"))$("streakPlayerStat").textContent=clean||"Guest";
+  loadDebugAll();
+  loadStreaks();
+  loadLearningPath();
+}
+
+["streakPlayer","pathPlayer","codePlayer"].forEach(id=>{
+  const el=$(id);
+  if(!el)return;
+  el.value=featurePlayer();
+  el.addEventListener("change",()=>savePlayerEverywhere(el.value));
+  el.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();savePlayerEverywhere(el.value);}});
+});
+
+async function featureRequest(prefix,path,payload){
+  const options=payload?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}:undefined;
+  const res=await fetch(prefix+path,options);
+  let data={};try{data=await res.json();}catch(ignored){}
+  if(!res.ok)throw new Error(data.message||"The server could not process that request.");
+  return data;
+}
+
+/* =====================================================================
+   7. Daily Coding Streaks
+   ===================================================================== */
+const STREAK_STATUS_LABEL={completed:"Done",protected:"Protected",missed:"Missed",today:"Today",upcoming:"Upcoming"};
+
+async function streakJson(path,payload){
+  return featureRequest("/api/streaks",path,payload);
+}
+
+function streakError(message){
+  const box=$("streakError");
+  if(!message){box.className="result-box error hidden";box.innerHTML="";return;}
+  box.className="result-box error";
+  box.innerHTML="<p>"+escapeHtml(message)+"</p>";
+}
+
+function renderStreakDashboard(d){
+  $("streakCurrent").textContent=String(d.currentStreak||0);
+  $("streakToday").textContent=String(d.todayActivities||0);
+  $("streakTargetLabel").textContent=String(d.dailyTarget||0);
+  $("streakTokens").textContent=String(d.protectionTokens||0);
+  $("streakCurrentSide").textContent=String(d.currentStreak||0);
+  $("streakLongest").textContent=String(d.longestStreak||0);
+  $("streakTokensSide").textContent=String(d.protectionTokens||0);
+  $("streakRewardPoints").textContent=String(d.totalRewardPoints||0);
+  $("streakPlayerStat").textContent=d.player||"Guest";
+  const targetSelect=$("streakTargetSelect");
+  if(targetSelect)targetSelect.value=String(d.dailyTarget||3);
+
+  const days=Array.isArray(d.calendar)?d.calendar:[];
+  $("streakCalendar").innerHTML=days.map(day=>`
+    <div class="cal-day ${escapeHtml(day.status||"")}${day.today?" today":""}" title="${escapeHtml(day.date||"")}">
+      <span class="cal-dayname">${escapeHtml(day.dayName||day.dayLabel||"")}</span>
+      <span class="cal-count">${day.activityCount}<span>/${day.dailyTarget}</span></span>
+      <span class="cal-status">${escapeHtml(STREAK_STATUS_LABEL[day.status]||day.status||"")}</span>
+    </div>`).join("");
+
+  const rewards=Array.isArray(d.rewards)?d.rewards:[];
+  $("streakRewards").innerHTML=rewards.map(r=>`
+    <div class="reward-row${r.unlocked?" unlocked":""}">
+      <span class="badge${r.unlocked?" unlocked":""}">${r.days} days</span>
+      <div>
+        <strong>${escapeHtml(r.name)}</strong>${r.unlocked?"":' <span class="reward-lock">(locked)</span>'}
+        <div class="reward-lock">${escapeHtml(r.message)} · +${r.points} points</div>
+      </div>
+    </div>`).join("");
+
+  const next=d.nextReward;
+  $("streakNextReward").innerHTML=next
+    ? `Next up: <strong>${escapeHtml(next.name)}</strong> at ${next.days} days (+${next.points} points) — ${next.daysRemaining} day${next.daysRemaining===1?"":"s"} to go.`
+    : "All streak rewards unlocked — streak legend!";
+}
+
+async function loadStreaks(){
+  try{
+    const data=await streakJson("?player="+encodeURIComponent(featurePlayer()));
+    streakError("");
+    renderStreakDashboard(data);
+  }catch(error){
+    streakError(error.message);
+  }
+}
+
+async function logCodingActivity(kind){
+  const result=await streakJson("/activity",{player:featurePlayer(),kind:kind});
+  await loadStreaks();
+  return result;
+}
+
+$("streakTargetBtn").addEventListener("click",async()=>{
+  try{
+    const data=await streakJson("/target",{player:featurePlayer(),dailyTarget:Number($("streakTargetSelect").value)});
+    renderStreakDashboard(data);
+    $("streakMessage").textContent="Daily target updated to "+data.dailyTarget+" activities per day.";
+    $("streakMessage").className="feedback success";
+  }catch(error){
+    $("streakMessage").textContent=error.message;
+    $("streakMessage").className="feedback error";
+  }
+});
+
+$("streakLogBtn").addEventListener("click",async()=>{
+  try{
+    const result=await logCodingActivity("practice");
+    const unlocked=(result.newlyUnlocked||[]).map(r=>r.name);
+    $("streakMessage").textContent="Logged! Today "+result.todayActivities+" / "+result.dailyTarget+" activities"+
+      (result.todayCompleted?" — daily target complete.":" — keep going to hit your target.")+
+      (unlocked.length?" New reward unlocked: "+unlocked.join(", ")+"!":"");
+    $("streakMessage").className="feedback success";
+  }catch(error){
+    $("streakMessage").textContent=error.message;
+    $("streakMessage").className="feedback error";
+  }
+});
+
+$("streakProtectBtn").addEventListener("click",async()=>{
+  try{
+    const data=await streakJson("/protect",{player:featurePlayer()});
+    renderStreakDashboard(data);
+    $("streakMessage").textContent="A missed day was repaired with a protection token.";
+    $("streakMessage").className="feedback success";
+  }catch(error){
+    $("streakMessage").textContent=error.message;
+    $("streakMessage").className="feedback error";
+  }
+});
+
+/* =====================================================================
+   8. Personalized Learning Path
+   ===================================================================== */
+async function pathJson(path,payload){
+  return featureRequest("/api/learning-path",path,payload);
+}
+
+function pathError(message){
+  const box=$("pathError");
+  if(!message){box.className="result-box error hidden";box.innerHTML="";return;}
+  box.className="result-box error";
+  box.innerHTML="<p>"+escapeHtml(message)+"</p>";
+}
+
+function renderLearningPath(view){
+  $("pathWeakest").textContent=view.weakestTopic||"—";
+  $("pathFocus").textContent=view.nextFocus||"—";
+
+  const topics=Array.isArray(view.topics)?view.topics:[];
+  $("pathTopics").innerHTML=topics.map(t=>{
+    const fillClass=t.weak?" weak":(t.proficiency>=80?"":" mid");
+    const width=Math.max(0,Math.min(100,Number(t.proficiency)||0));
+    return `
+    <div class="prof-row">
+      <div class="prof-head">
+        <strong>${escapeHtml(t.topic)}</strong>
+        <span class="prof-pct">${t.proficiency}%</span>
+      </div>
+      <div class="bar" role="img" aria-label="${escapeHtml(t.topic)} proficiency ${t.proficiency}%">
+        <div class="bar-fill${fillClass}" style="width:${width}%"></div>
+      </div>
+      <div class="prof-meta">${escapeHtml(t.status||"")} · ${t.correct}/${t.attempts} correct · recommended difficulty: ${escapeHtml(t.recommendedLevel||"—")}</div>
+      <p class="side-note">${escapeHtml(t.tip||"")}</p>
+    </div>`;
+  }).join("");
+
+  const weak=Array.isArray(view.weakAreas)?view.weakAreas:[];
+  $("pathWeakRow").innerHTML=weak.length
+    ? weak.map(w=>`<span class="badge hard">${escapeHtml(w)}</span>`).join("")
+    : '<span class="badge success">No weak areas yet — keep practising!</span>';
+
+  const recs=Array.isArray(view.recommendations)?view.recommendations:[];
+  const recHost=$("pathRecommendations");
+  recHost.innerHTML=recs.length?recs.map(c=>`
+    <div class="rec-card">
+      <div class="prof-head" style="align-items:center;flex-wrap:wrap">
+        <strong style="font-size:1rem">${escapeHtml(c.title)}</strong>
+        <div class="chip-row">
+          <span class="badge ${escapeHtml(String(c.difficulty||"").toLowerCase())}">${escapeHtml(c.difficulty)}</span>
+          <span class="badge">${escapeHtml(c.topic)}</span>
+        </div>
+      </div>
+      <p class="side-note" style="margin-top:8px">${escapeHtml(c.question)}</p>
+      <div class="choice-list">
+        ${(c.options||[]).map((o,i)=>`<button class="fix-option" type="button" data-rec="${c.id}" data-answer="${i}"><span class="fix-marker">${String.fromCharCode(65+i)}</span><span>${escapeHtml(o)}</span></button>`).join("")}
+      </div>
+    </div>`).join(""):'<p class="side-note">No recommendations yet.</p>';
+  recHost.querySelectorAll("[data-rec]").forEach(btn=>{
+    btn.addEventListener("click",()=>answerChallenge(Number(btn.dataset.rec),Number(btn.dataset.answer)));
+  });
+
+  const steps=Array.isArray(view.path)?view.path:[];
+  $("pathSteps").innerHTML=steps.map(step=>`
+    <div class="step-row">
+      <span class="step-num">${step.order}</span>
+      <div>
+        <strong>${escapeHtml(step.topic)}</strong> · ${step.proficiency}% · ${escapeHtml(step.status||"")}
+        <div class="side-note">${escapeHtml(step.tip||"")}${step.challengeTitle?` Recommended challenge: <strong>${escapeHtml(step.challengeTitle)}</strong>`:""}</div>
+      </div>
+    </div>`).join("");
+}
+
+async function answerChallenge(challengeId,answerIndex){
+  const feedback=$("pathFeedback");
+  try{
+    const result=await pathJson("/attempt",{player:featurePlayer(),challengeId:challengeId,answerIndex:answerIndex});
+    feedback.className="result-box "+(result.correct?"success":"error");
+    feedback.innerHTML=`
+      <h3>${result.correct?"Correct!":"Not quite."}</h3>
+      <p>${escapeHtml(result.explanation||"")}</p>
+      <p><strong>${escapeHtml(result.topic)}</strong> proficiency is now ${result.topicProficiency}%.</p>`;
+    renderLearningPath(result.path);
+    if(result.correct){
+      try{await logCodingActivity("learning-path");}catch(ignored){}
+    }
+  }catch(error){
+    feedback.className="result-box error";
+    feedback.innerHTML="<p>"+escapeHtml(error.message)+"</p>";
+  }
+}
+
+async function loadLearningPath(){
+  try{
+    const data=await pathJson("?player="+encodeURIComponent(featurePlayer()));
+    pathError("");
+    renderLearningPath(data);
+  }catch(error){
+    pathError(error.message);
+  }
+}
+
+/* =====================================================================
+   9. Code Lab - Java compiler and execution engine
+   ===================================================================== */
+const codeState={problems:[],current:null};
+
+async function codeJson(path,payload){
+  return featureRequest("/api/code",path,payload);
+}
+
+function codeError(message){
+  const box=$("codeError");
+  if(!message){box.className="result-box error hidden";box.innerHTML="";return;}
+  box.className="result-box error";
+  box.innerHTML="<p>"+escapeHtml(message)+"</p>";
+}
+
+function currentProblem(){
+  return codeState.problems.find(p=>p.id===codeState.current)||null;
+}
+
+function renderCodeProblem(){
+  const p=currentProblem();
+  if(!p)return;
+  $("codeTitle").textContent=p.title;
+  $("codeBadges").innerHTML=`
+    <span class="badge ${escapeHtml(String(p.difficulty||"").toLowerCase())}">${escapeHtml(p.difficulty)}</span>
+    <span class="badge">${escapeHtml(p.topic)}</span>`;
+  $("codeDescription").textContent=p.description||"";
+  $("codeInputFormat").textContent=p.inputFormat||"";
+  $("codeTopic").textContent=p.topic||"—";
+  $("codeDifficulty").textContent=p.difficulty||"—";
+  $("codeSampleInput").textContent=p.sampleInput||"";
+  $("codeSampleOutput").textContent=p.sampleOutput||"";
+  $("codeTestTotal").textContent=String(p.testCount||0);
+  $("codeTestHidden").textContent=String(p.hiddenTestCount||0);
+  $("codeEditor").value=p.starterCode||"";
+  $("codeStdin").value=p.sampleInput||"";
+  $("codeOutput").className="output-block hidden";
+  $("codeOutput").innerHTML="";
+}
+
+async function loadCodeLab(){
+  try{
+    const problems=await codeJson("/problems");
+    codeState.problems=Array.isArray(problems)?problems:[];
+    const select=$("codeProblem");
+    if(!codeState.problems.length){
+      select.innerHTML="";
+      $("codeEditor").value="";
+      codeError("No Code Lab problems are available.");
+      return;
+    }
+    if(!codeState.current||!codeState.problems.some(p=>p.id===codeState.current))codeState.current=codeState.problems[0].id;
+    select.innerHTML=codeState.problems.map(p=>`<option value="${p.id}">${escapeHtml(p.title)} · ${escapeHtml(p.topic)} · ${escapeHtml(p.difficulty)}</option>`).join("");
+    select.value=String(codeState.current);
+    renderCodeProblem();
+    codeError("");
+  }catch(error){
+    codeError(error.message);
+  }
+}
+
+$("codeProblem").addEventListener("change",()=>{
+  codeState.current=Number($("codeProblem").value);
+  renderCodeProblem();
+});
+$("codeResetBtn").addEventListener("click",()=>{
+  const p=currentProblem();
+  if(!p)return;
+  $("codeEditor").value=p.starterCode||"";
+});
+
+function renderRunOutput(r){
+  const host=$("codeOutput");
+  host.className="output-block";
+  if(!r.compiled){
+    const errors=Array.isArray(r.compileErrors)?r.compileErrors:[];
+    host.innerHTML=`
+      <h3 class="output-error-title">${r.blocked?"Code blocked by the sandbox":"Compilation failed"}</h3>
+      <ul class="compiler-errors">${errors.map(e=>`<li>${escapeHtml(e)}</li>`).join("")}</ul>`;
+    return;
+  }
+  const verdict=r.timedOut?"Timed out":(r.exitCode===0?"Program finished":"Runtime error");
+  let html=`<h3>${verdict}</h3>`;
+  html+=`<p class="cq-label" style="margin:0">Output</p><pre class="code-block">${escapeHtml(r.stdout||"")||"(no output)"}</pre>`;
+  if((r.stderr||"").trim()){
+    html+=`<p class="cq-label" style="margin:0">Error output</p><pre class="code-block" style="border-color:rgba(255,124,145,.35);color:#ff9aac">${escapeHtml(r.stderr)}</pre>`;
+  }
+  if(r.exitCode!==null&&r.exitCode!==undefined&&r.exitCode!==0&&!r.timedOut){
+    html+=`<p class="side-note">Exit code: ${r.exitCode}</p>`;
+  }
+  html+=`<div class="metric-row">
+    <span class="metric">Execution time <strong>${r.timeMs} ms</strong></span>
+    <span class="metric">Memory usage <strong>${Math.round(r.memoryKb||0)} KB</strong></span>
+  </div>`;
+  host.innerHTML=html;
+}
+
+function renderSubmitResult(r){
+  const host=$("codeOutput");
+  host.className="output-block";
+  if(!r.compiled){
+    const errors=Array.isArray(r.compileErrors)?r.compileErrors:[];
+    host.innerHTML=`
+      <h3 class="output-error-title">${r.blocked?"Code blocked by the sandbox":"Compilation failed"}</h3>
+      <ul class="compiler-errors">${errors.map(e=>`<li>${escapeHtml(e)}</li>`).join("")}</ul>`;
+    return;
+  }
+  const cases=Array.isArray(r.cases)?r.cases:[];
+  let html=`<h3${r.allPassed?' style="color:var(--success)"':''}>${r.allPassed?"All tests passed!":"Tests failed"}</h3>`;
+  html+=`<p class="side-note">${escapeHtml(r.feedback||"")}</p>`;
+  html+=`<div class="metric-row">
+    <span class="metric">Passed <strong>${r.passed} / ${r.total}</strong></span>
+    <span class="metric">Total time <strong>${r.totalTimeMs} ms</strong></span>
+    <span class="metric">Peak memory <strong>${Math.round(r.peakMemoryKb||0)} KB</strong></span>
+  </div>`;
+  html+='<div class="test-list">'+cases.map(c=>`
+    <div class="test-row ${c.passed?"passed":"failed"}">
+      <span class="test-state">${c.passed?"✓":"✗"}</span>
+      <div style="flex:1;min-width:160px">
+        <strong>${escapeHtml(c.name||(c.hidden?"Hidden test":"Test"))}</strong>
+        <div class="side-note">${escapeHtml(c.status||"")}${c.hidden?" · Hidden test case":""}</div>
+        ${(!c.hidden&&!c.passed)?`<div class="side-note" style="margin-top:4px">Input: <code>${escapeHtml(c.input||"")}</code><br>Expected: <code>${escapeHtml(c.expected||"")}</code><br>Actual: <code>${escapeHtml(c.actual||"")}</code></div>`:""}
+        ${c.runtimeError?`<pre class="code-block" style="margin-top:6px;border-color:rgba(255,124,145,.35);color:#ff9aac">${escapeHtml(c.runtimeError)}</pre>`:""}
+      </div>
+      <div class="test-metrics">
+        <span>${c.timeMs} ms</span>
+        <span>${Math.round(c.memoryKb||0)} KB</span>
+      </div>
+    </div>`).join("")+'</div>';
+  host.innerHTML=html;
+}
+
+async function withCodeButton(btn,busyLabel,work){
+  const original=btn.textContent;
+  btn.disabled=true;
+  btn.textContent=busyLabel;
+  try{await work();}
+  catch(error){codeError(error.message);}
+  finally{btn.disabled=false;btn.textContent=original;}
+}
+
+$("codeRunBtn").addEventListener("click",()=>withCodeButton($("codeRunBtn"),"Compiling…",async()=>{
+  const code=$("codeEditor").value;
+  if(!code.trim())throw new Error("Write some Java code first.");
+  codeError("");
+  const result=await codeJson("/run",{code:code,stdin:$("codeStdin").value});
+  renderRunOutput(result);
+}));
+
+$("codeSubmitBtn").addEventListener("click",()=>withCodeButton($("codeSubmitBtn"),"Running tests…",async()=>{
+  const p=currentProblem();
+  if(!p)throw new Error("Pick a challenge first.");
+  if(!codeState.problems.some(item=>item.id===codeState.current)){
+    codeState.current=p.id;
+  }
+  const code=$("codeEditor").value;
+  if(!code.trim())throw new Error("Write some Java code first.");
+  codeError("");
+  const result=await codeJson("/submit",{problemId:p.id,code:code});
+  renderSubmitResult(result);
+  if(result.compiled&&result.allPassed){
+    try{await logCodingActivity("code-lab");}catch(ignored){}
+  }
+}));
+
+/* =====================================================================
+   5. Tab switching (Quiz Arena / Debugging Arena / AI Coding Mentor / Code Lab / Learning Path / Streaks)
    ===================================================================== */
 const tabButtons=[...document.querySelectorAll(".tab")];
 const tabPanels=[...document.querySelectorAll(".tab-panel")];
@@ -1346,6 +1754,9 @@ function activateTab(name){
   tabPanels.forEach(panel=>{
     panel.classList.toggle("hidden",panel.dataset.panel!==name);
   });
+  if(name==="streaks")loadStreaks();
+  if(name==="path")loadLearningPath();
+  if(name==="code")loadCodeLab();
 }
 
 tabButtons.forEach(btn=>{
@@ -1354,6 +1765,9 @@ tabButtons.forEach(btn=>{
 $("goQuiz").addEventListener("click",()=>activateTab("quiz"));
 $("goDebug").addEventListener("click",()=>activateTab("debug"));
 $("goMentor").addEventListener("click",()=>activateTab("mentor"));
+$("goCode").addEventListener("click",()=>activateTab("code"));
+$("goPath").addEventListener("click",()=>activateTab("path"));
+$("goStreaks").addEventListener("click",()=>activateTab("streaks"));
 
 const mentorTabs=[...document.querySelectorAll(".mentor-tab")];
 const mentorPanes=[...document.querySelectorAll(".mentor-pane")];
@@ -1373,9 +1787,12 @@ mentorTabs.forEach(btn=>{
   btn.addEventListener("click",()=>activateMentor(btn.dataset.mentor));
 });
 
-/* Initial load: quiz starts immediately, debugging arena loads in the background */
+/* Initial load: quiz starts immediately, other arenas load in the background */
 loadQuestions();
 loadDebugAll();
+loadStreaks();
+loadLearningPath();
+loadCodeLab();
 </script>
 </body>
 </html>
