@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * REST endpoints for Daily Coding Streaks. All logic lives in {@link StreakService}.
@@ -38,7 +39,7 @@ public class StreakController {
     public StreakService.StreakDashboard setTarget(
             @RequestBody StreakService.StreakTargetRequest request) {
         if (request == null || request.dailyTarget() == null) {
-            throw badRequest("player and dailyTarget are required.");
+            throw badRequest("dailyTarget is required.");
         }
         try {
             return streakService.setTarget(request.player(), request.dailyTarget());
@@ -51,7 +52,7 @@ public class StreakController {
     public StreakService.StreakActivityResult recordActivity(
             @RequestBody StreakService.StreakActivityRequest request) {
         if (request == null) {
-            throw badRequest("player and kind are required.");
+            throw badRequest("Request body is required.");
         }
         return streakService.recordActivity(request.player(), request.kind());
     }
@@ -60,7 +61,7 @@ public class StreakController {
     public StreakService.StreakDashboard useProtection(
             @RequestBody StreakService.StreakProtectRequest request) {
         if (request == null) {
-            throw badRequest("player is required.");
+            throw badRequest("Request body is required.");
         }
         try {
             return streakService.useProtection(request.player());
@@ -69,18 +70,19 @@ public class StreakController {
         }
     }
 
-    private ResponseStatusExceptionHolder.Exception badRequest(String message) {
-        return new ResponseStatusExceptionHolder.Exception(HttpStatus.BAD_REQUEST, message);
+    private ResponseStatusException badRequest(String message) {
+        return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
     }
 
-    @ExceptionHandler(ResponseStatusExceptionHolder.Exception.class)
-    public ResponseEntity<ApiError> handleStatus(ResponseStatusExceptionHolder.Exception exception) {
-        return ResponseEntity.status(exception.status())
-                .body(new ApiError(exception.reason()));
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ApiError> handleStatusException(ResponseStatusException exception) {
+        return ResponseEntity.status(exception.getStatusCode())
+                .body(new ApiError(exception.getReason()));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ApiError> handleMalformed() {
-        return ResponseEntity.badRequest().body(new ApiError("Request body is missing or invalid."));
+    public ResponseEntity<ApiError> handleMalformedRequest() {
+        return ResponseEntity.badRequest()
+                .body(new ApiError("Request body is missing or invalid."));
     }
 }
