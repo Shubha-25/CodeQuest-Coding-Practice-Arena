@@ -11,6 +11,7 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.emptyString;
 import static org.hamcrest.Matchers.greaterThan;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -140,6 +141,15 @@ class FeatureIntegrationTests {
     // ---------------------------------------------------------------------
     // AI Coding Mentor
     // ---------------------------------------------------------------------
+
+    @Test
+    void mentorListsItsKnowledgeTopics() throws Exception {
+        mockMvc.perform(get("/api/mentor/topics"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(greaterThan(0))))
+                .andExpect(jsonPath("$[*].name", hasItem("Strings & equals")))
+                .andExpect(jsonPath("$[0].keywords", hasSize(greaterThan(0))));
+    }
 
     @Test
     void mentorExplainsCodeLineByLine() throws Exception {
