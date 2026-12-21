@@ -4,11 +4,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
 
 /**
  * AI Coding Mentor API: hints, error explanations, code explanations and learning help.
@@ -27,6 +30,14 @@ public class MentorController {
 
     public MentorController(MentorService mentorService) {
         this.mentorService = mentorService;
+    }
+
+    /** Lists the Java topics the mentor can help with (what students can ask about). */
+    @GetMapping("/topics")
+    public List<MentorTopicSummary> topics() {
+        return MentorKnowledge.topics().stream()
+                .map(MentorTopicSummary::from)
+                .toList();
     }
 
     /** Line-by-line explanation of a Java snippet. */
