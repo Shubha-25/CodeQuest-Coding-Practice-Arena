@@ -621,7 +621,7 @@ async function loadDebugAll(){
   await Promise.all([loadDebugChallenges(),loadDebugProfile(),loadDebugLeaderboard()]);
 }
 
-async function loadDebugChallenges(){
+async function loadDebugChallenges(keepActive=false){
   try{
     const res=await fetch("/api/debug/challenges?player="+encodeURIComponent(getDebugPlayer()));
     if(!res.ok)throw new Error("Could not load debugging challenges");
@@ -635,7 +635,7 @@ async function loadDebugChallenges(){
       return;
     }
     const next=list.find(c=>!c.solved)||list[0];
-    if(next&&next.id!==debugState.activeId){
+    if(!keepActive&&next&&next.id!==debugState.activeId){
       openChallenge(next.id);
     }else{
       renderChallengeList();
@@ -832,7 +832,7 @@ $("debugSubmitBtn").addEventListener("click",async()=>{
     if(!res.ok)throw new Error(data.message||"Could not submit your attempt");
     debugState.attempts+=1;
     showDebugResult(data);
-    await Promise.all([loadDebugChallenges(),loadDebugProfile(),loadDebugLeaderboard()]);
+    await Promise.all([loadDebugChallenges(true),loadDebugProfile(),loadDebugLeaderboard()]);
     renderSolver();
   }catch(error){
     showDebugError(error.message);
