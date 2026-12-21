@@ -77,7 +77,7 @@ public class MentorController {
         if (request.code() != null) {
             requireMax("Code", request.code(), MAX_CODE_LENGTH);
         }
-        return mentorService.ask(request.question(), request.code());
+        return mentorService.ask(request);
     }
 
     // ---------------------------------------------------------------------
