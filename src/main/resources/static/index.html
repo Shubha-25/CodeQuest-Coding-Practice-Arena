@@ -203,6 +203,77 @@ textarea.text-input{resize:vertical;line-height:1.6}
 .mentor-output .result-label{margin:14px 0 6px}
 @media(max-width:820px){.debug-stats{width:100%}.player-input{width:100%}.player-field{width:100%}}
 @media(max-width:560px){.debug-actions{flex-direction:column}.debug-actions .primary-button,.debug-actions .secondary-button{width:100%}.code-line{font-size:.8rem}}
+/* ---------- New feature shared helpers ---------- */
+.player-field{display:flex;flex-direction:column;gap:6px}
+.player-field .toolbar-label{margin-bottom:0}
+.player-input{min-width:0;max-width:220px}
+.cq-label{color:var(--muted);font-size:.74rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 8px}
+.code-block{margin:0;padding:14px 16px;background:#0a1423;border:1px solid rgba(87,212,220,.18);border-radius:12px;color:#c9e7ff;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.82rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ---------- Daily Coding Streaks ---------- */
+.streak-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.streak-controls .field{margin:0;min-width:170px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal-day{display:flex;flex-direction:column;gap:3px;align-items:center;padding:10px 6px;border:1px solid var(--border);border-radius:12px;background:var(--raised);font-size:.72rem;color:var(--muted);text-align:center}
+.cal-day .cal-dayname{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.66rem}
+.cal-day .cal-count{color:var(--text);font-weight:800;font-size:.86rem}
+.cal-day .cal-count span{color:var(--muted);font-weight:600;font-size:.72rem}
+.cal-day.today{box-shadow:inset 0 0 0 1px var(--primary)}
+.cal-day.completed{border-color:rgba(66,211,155,.55);background:rgba(66,211,155,.12)}
+.cal-day.completed .cal-status{color:var(--success)}
+.cal-day.protected{border-color:rgba(87,212,220,.55);background:rgba(87,212,220,.1)}
+.cal-day.protected .cal-status{color:var(--cyan)}
+.cal-day.missed{border-color:rgba(255,124,145,.45);background:rgba(255,124,145,.08)}
+.cal-day.missed .cal-status{color:var(--error)}
+.cal-day.upcoming{opacity:.62}
+.reward-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.reward-row:last-child{border-bottom:0}
+.reward-row .badge{flex:0 0 auto;white-space:nowrap}
+.reward-row.unlocked strong{color:var(--success)}
+.reward-lock{color:var(--muted);font-size:.78rem;line-height:1.5}
+.badge.unlocked{color:var(--success);border-color:rgba(66,211,155,.5);background:rgba(66,211,155,.12)}
+@media (max-width:560px){.calendar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- Personalized Learning Path ---------- */
+.prof-row{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--border)}
+.prof-row:last-child{border-bottom:0}
+.prof-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.92rem}
+.prof-pct{font-weight:800;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;color:var(--primary)}
+.prof-meta{color:var(--muted);font-size:.76rem}
+.bar{height:9px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(135deg,#89b8ff,#5d8ff5)}
+.bar-fill.mid{background:linear-gradient(135deg,#7fe4e9,#3cc6d0)}
+.bar-fill.weak{background:linear-gradient(135deg,#ff9aac,#ff6b83)}
+.rec-card{border:1px solid var(--border);border-radius:14px;background:rgba(10,20,35,.5);padding:14px 16px;margin-bottom:10px}
+.rec-card:last-child{margin-bottom:0}
+.choice-list{display:grid;gap:8px;margin-top:10px}
+.fix-option{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;text-align:left;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:11px;font-size:.86rem}
+.fix-option:hover{border-color:rgba(112,167,255,.6);background:#1b3150}
+.fix-marker{flex:0 0 24px;display:grid;place-items:center;height:24px;border-radius:8px;border:1px solid rgba(112,167,255,.25);color:var(--primary);font-size:.72rem;font-weight:800;background:rgba(10,20,35,.72)}
+.step-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.step-row:last-child{border-bottom:0}
+.step-num{flex:0 0 28px;display:grid;place-items:center;height:28px;border-radius:9px;border:1px solid rgba(112,167,255,.3);color:var(--primary);background:rgba(10,20,35,.72);font-weight:800;font-size:.82rem}
+
+/* ---------- Code Lab ---------- */
+.code-editor{width:100%;min-height:320px;padding:16px;color:#c9e7ff;background:#0a1423;border:1px solid rgba(87,212,220,.22);border-radius:14px;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.86rem;line-height:1.6;tab-size:4;resize:vertical;white-space:pre}
+.code-editor:focus{outline:none;border-color:rgba(112,167,255,.7);box-shadow:0 0 0 3px rgba(112,167,255,.15)}
+.run-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.output-block{margin-top:4px;border:1px solid var(--border);border-radius:14px;background:rgba(10,20,35,.55);padding:16px;display:flex;flex-direction:column;gap:10px}
+.output-block h3{margin:0;font-size:1.02rem}
+.output-error-title{color:var(--error)}
+.compiler-errors{margin:0;padding-left:18px;color:var(--error);font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.8rem;line-height:1.65}
+.metric-row{display:flex;flex-wrap:wrap;gap:8px}
+.metric{display:inline-flex;gap:6px;align-items:baseline;padding:7px 12px;border:1px solid var(--border);border-radius:10px;background:var(--raised);color:var(--muted);font-size:.76rem;font-weight:600}
+.metric strong{color:var(--text);font-size:.86rem}
+.test-list{display:grid;gap:8px}
+.test-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:rgba(10,20,35,.7);font-size:.84rem}
+.test-row.passed{border-color:rgba(66,211,155,.5);background:rgba(66,211,155,.08)}
+.test-row.failed{border-color:rgba(255,124,145,.5);background:rgba(255,124,145,.06)}
+.test-state{flex:0 0 22px;font-weight:800;text-align:center}
+.test-row.passed .test-state{color:var(--success)}
+.test-row.failed .test-state{color:var(--error)}
+.test-metrics{display:flex;flex-direction:column;gap:2px;color:var(--muted);font-size:.72rem;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;text-align:right}
+.side-note code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.78rem;color:#c9e7ff}
 </style>
 </head>
 <body>
@@ -211,15 +282,18 @@ textarea.text-input{resize:vertical;line-height:1.6}
     <div class="hero-copy">
       <p class="hero-eyebrow">CodeQuest · Java practice arena</p>
       <h1>Sharpen your skills, one quest at a time.</h1>
-      <p>Play a timed Java quiz, hunt down bugs in real programs to earn Debugging Arena points, and get instant guidance from the AI Coding Mentor — all in one place.</p>
+      <p>Play a timed Java quiz, hunt down bugs in real programs to earn Debugging Arena points, get instant guidance from the AI Coding Mentor, compile and run real Java in the Code Lab, follow your personalized learning path, and keep a daily coding streak alive — all in one place.</p>
       <div class="hero-actions">
         <button class="primary-button" id="goQuiz" type="button">Quiz Arena</button>
         <button class="secondary-button" id="goDebug" type="button">Debugging Arena</button>
         <button class="secondary-button" id="goMentor" type="button">AI Coding Mentor</button>
+        <button class="secondary-button" id="goCode" type="button">Code Lab</button>
+        <button class="secondary-button" id="goPath" type="button">Learning Path</button>
+        <button class="secondary-button" id="goStreaks" type="button">Streaks</button>
       </div>
     </div>
     <div class="hero-meta">
-      <div class="meta-chip">3 features in one arena</div>
+      <div class="meta-chip">6 features in one arena</div>
       <div class="meta-chip">Levels: Easy / Medium / Hard</div>
       <div class="meta-chip">Instant explanations</div>
     </div>
@@ -229,6 +303,9 @@ textarea.text-input{resize:vertical;line-height:1.6}
     <button class="tab active" id="tab-quiz" type="button" role="tab" aria-selected="true" aria-controls="panel-quiz" data-tab="quiz">Quiz Arena</button>
     <button class="tab" id="tab-debug" type="button" role="tab" aria-selected="false" aria-controls="panel-debug" data-tab="debug">Debugging Arena</button>
     <button class="tab" id="tab-mentor" type="button" role="tab" aria-selected="false" aria-controls="panel-mentor" data-tab="mentor">AI Coding Mentor</button>
+    <button class="tab" id="tab-code" type="button" role="tab" aria-selected="false" aria-controls="panel-code" data-tab="code">Code Lab</button>
+    <button class="tab" id="tab-path" type="button" role="tab" aria-selected="false" aria-controls="panel-path" data-tab="path">Learning Path</button>
+    <button class="tab" id="tab-streaks" type="button" role="tab" aria-selected="false" aria-controls="panel-streaks" data-tab="streaks">Streaks</button>
   </nav>
 
   <!-- ================= QUIZ ARENA (original feature) ================= -->
@@ -441,8 +518,196 @@ textarea.text-input{resize:vertical;line-height:1.6}
     </aside>
   </div>
   </main>
+
+  <!-- ================= CODE LAB (new feature: Java compiler & execution engine) ================= -->
+  <main id="panel-code" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-code" data-panel="code">
+  <div class="workspace">
+    <section class="card quiz-card" aria-label="Code Lab">
+      <div class="quiz-toolbar">
+        <div class="player-field" style="min-width:260px;flex:1">
+          <label class="toolbar-label" for="codeProblem">Challenge</label>
+          <select id="codeProblem" class="level-select" style="min-width:260px;width:100%"></select>
+        </div>
+        <div class="player-field">
+          <label class="toolbar-label" for="codePlayer">Player name</label>
+          <input id="codePlayer" class="text-input player-input" type="text" maxlength="24" placeholder="Guest" autocomplete="off">
+        </div>
+      </div>
+      <div class="quiz-content">
+        <div id="codeError" class="result-box error hidden" role="alert"></div>
+        <div>
+          <div class="prof-head" style="align-items:center;flex-wrap:wrap">
+            <h2 id="codeTitle" class="section-title" style="margin:0">Code Lab</h2>
+            <div id="codeBadges" class="chip-row"></div>
+          </div>
+          <p id="codeDescription" class="section-copy" style="margin-top:8px"></p>
+          <p id="codeInputFormat" class="side-note" style="white-space:pre-line;margin-top:6px"></p>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="field-label" for="codeEditor">Java code editor</label>
+          <textarea id="codeEditor" class="code-editor" spellcheck="false" autocomplete="off" aria-label="Java code editor"></textarea>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="field-label" for="codeStdin">Custom input (stdin for Run Code)</label>
+          <textarea id="codeStdin" class="text-input" rows="3" spellcheck="false" placeholder="e.g. 5&#10;1 2 3 4 5" style="font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace;font-size:.84rem"></textarea>
+        </div>
+        <div class="run-bar">
+          <button id="codeRunBtn" class="primary-button" type="button">Run Code</button>
+          <button id="codeSubmitBtn" class="secondary-button" type="button">Run hidden test cases</button>
+          <button id="codeResetBtn" class="ghost-button" type="button">Reset starter code</button>
+        </div>
+        <div id="codeOutput" class="output-block hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Code Lab details">
+      <div class="card side-card">
+        <h2>Selected challenge</h2>
+        <div class="stat-line"><span>Topic</span><strong id="codeTopic">—</strong></div>
+        <div class="stat-line"><span>Difficulty</span><strong id="codeDifficulty">—</strong></div>
+        <p class="cq-label">Sample input</p>
+        <pre id="codeSampleInput" class="code-block"></pre>
+        <p class="cq-label">Sample output</p>
+        <pre id="codeSampleOutput" class="code-block"></pre>
+      </div>
+      <div class="card side-card">
+        <h2>Test cases</h2>
+        <div class="stat-line"><span>Total tests</span><strong id="codeTestTotal">0</strong></div>
+        <div class="stat-line"><span>Hidden tests</span><strong id="codeTestHidden">0</strong></div>
+        <p class="side-note" style="margin-top:10px">“Run Code” compiles and executes your program with your custom input. “Run hidden test cases” checks your code against the sample and all hidden tests and reports pass/fail, execution time and memory usage.</p>
+      </div>
+      <div class="card side-card">
+        <h2>Sandbox rules</h2>
+        <p class="side-note">Your program is compiled and run on the server with a time limit and a small heap. Use standard Java such as <code>Scanner</code> and <code>System.out</code>; network, file and process APIs are blocked for safety.</p>
+      </div>
+    </aside>
+  </div>
+  </main>
+
+  <!-- ================= PERSONALIZED LEARNING PATH (new feature) ================= -->
+  <main id="panel-path" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-path" data-panel="path">
+  <div class="workspace">
+    <section class="card quiz-card" aria-label="Personalized Learning Path">
+      <div class="quiz-toolbar">
+        <div class="player-field">
+          <label class="toolbar-label" for="pathPlayer">Player name</label>
+          <input id="pathPlayer" class="text-input player-input" type="text" maxlength="24" placeholder="Guest" autocomplete="off">
+        </div>
+        <div class="chip-row" aria-live="polite">
+          <span class="stat-pill">Weakest <strong id="pathWeakest">—</strong></span>
+          <span class="stat-pill">Next focus <strong id="pathFocus">—</strong></span>
+        </div>
+      </div>
+      <div class="quiz-content">
+        <div id="pathError" class="result-box error hidden" role="alert"></div>
+        <div class="section-head" style="margin-bottom:0">
+          <h2 class="section-title">Your personalized learning path</h2>
+          <p class="section-copy">CodeQuest tracks how you perform in each Java topic, shows your proficiency, highlights weak areas and recommends the challenges you should tackle next.</p>
+        </div>
+        <p class="cq-label" style="margin-top:0">Topic proficiency</p>
+        <div id="pathTopics"></div>
+        <div class="chip-row">
+          <span class="side-note" style="align-self:center">Weak areas:</span>
+          <span id="pathWeakRow" class="chip-row" style="display:inline-flex"></span>
+        </div>
+        <p class="cq-label">Recommended challenges</p>
+        <div id="pathRecommendations"></div>
+        <div id="pathFeedback" class="result-box hidden" aria-live="polite"></div>
+        <p class="cq-label">Your learning path</p>
+        <div id="pathSteps"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Learning path details">
+      <div class="card side-card">
+        <h2>How proficiency works</h2>
+        <p class="side-note">Every challenge you answer updates the proficiency of its topic on the server. Correct answers raise it, wrong answers lower it, and the recommended challenges adjust automatically.</p>
+      </div>
+      <div class="card side-card">
+        <h2>How it is scored</h2>
+        <div class="stat-line"><span>Attempts</span><strong>Tracked per topic</strong></div>
+        <div class="stat-line"><span>Proficiency</span><strong>0–100%</strong></div>
+        <div class="stat-line"><span>Streak activity</span><strong>+1 when correct</strong></div>
+      </div>
+      <div class="card side-card">
+        <h2>Study tip</h2>
+        <p class="side-note">Start with your weakest topic. Once a challenge is answered correctly it is marked solved and the path moves on to the next recommended challenge.</p>
+      </div>
+    </aside>
+  </div>
+  </main>
+
+  <!-- ================= DAILY CODING STREAKS (new feature) ================= -->
+  <main id="panel-streaks" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-streaks" data-panel="streaks">
+  <div class="workspace">
+    <section class="card quiz-card" aria-label="Daily Coding Streaks">
+      <div class="quiz-toolbar">
+        <div class="player-field">
+          <label class="toolbar-label" for="streakPlayer">Player name</label>
+          <input id="streakPlayer" class="text-input player-input" type="text" maxlength="24" placeholder="Guest" autocomplete="off">
+        </div>
+        <div class="chip-row" aria-live="polite">
+          <span class="stat-pill">Streak <strong id="streakCurrent">0</strong></span>
+          <span class="stat-pill">Today <strong id="streakToday">0</strong> / <span id="streakTargetLabel">3</span></span>
+          <span class="stat-pill">Tokens <strong id="streakTokens">0</strong></span>
+        </div>
+      </div>
+      <div class="quiz-content">
+        <div id="streakError" class="result-box error hidden" role="alert"></div>
+        <div class="section-head" style="margin-bottom:0">
+          <h2 class="section-title">Show up daily. Protect your streak. Earn rewards.</h2>
+          <p class="section-copy">Set a daily coding target, log practice each day and keep your consecutive-day streak alive. Miss a day and you can spend a streak protection token to repair it.</p>
+        </div>
+        <div class="streak-controls">
+          <div class="field">
+            <label class="field-label" for="streakTargetSelect">Daily coding target</label>
+            <select id="streakTargetSelect" class="level-select" style="min-width:120px">
+              <option value="1">1 activity</option>
+              <option value="2">2 activities</option>
+              <option value="3">3 activities</option>
+              <option value="4">4 activities</option>
+              <option value="5">5 activities</option>
+              <option value="6">6 activities</option>
+              <option value="7">7 activities</option>
+              <option value="8">8 activities</option>
+              <option value="9">9 activities</option>
+              <option value="10">10 activities</option>
+            </select>
+          </div>
+          <button id="streakTargetBtn" class="secondary-button" type="button">Set target</button>
+          <button id="streakLogBtn" class="primary-button" type="button">Log coding activity</button>
+          <button id="streakProtectBtn" class="secondary-button" type="button">Use protection token</button>
+        </div>
+        <div id="streakMessage" class="feedback" aria-live="polite"></div>
+        <p class="cq-label">This week</p>
+        <div id="streakCalendar" class="calendar" aria-label="Weekly progress calendar"></div>
+        <p class="cq-label">Streak rewards</p>
+        <div id="streakRewards"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Streak details">
+      <div class="card side-card">
+        <h2>Your streak</h2>
+        <div class="stat-line"><span>Player</span><strong id="streakPlayerStat">Guest</strong></div>
+        <div class="stat-line"><span>Current streak</span><strong><span id="streakCurrentSide">0</span> days</strong></div>
+        <div class="stat-line"><span>Longest streak</span><strong><span id="streakLongest">0</span> days</strong></div>
+        <div class="stat-line"><span>Protection tokens</span><strong id="streakTokensSide">0</strong></div>
+        <div class="stat-line"><span>Reward points</span><strong id="streakRewardPoints">0</strong></div>
+      </div>
+      <div class="card side-card">
+        <h2>Next reward</h2>
+        <p id="streakNextReward" class="side-note">Log coding activity to start your streak.</p>
+      </div>
+      <div class="card side-card">
+        <h2>How protection works</h2>
+        <p class="side-note">When you miss a day, a protection token can repair that missed day and keep your streak alive. You start with 2 tokens and earn more as your streak reaches milestones.</p>
+      </div>
+    </aside>
+  </div>
+  </main>
 </div>
-<footer class="site-footer">CodeQuest · Java practice arena · Quiz, Debugging Arena and AI Coding Mentor</footer>
+<footer class="site-footer">CodeQuest · Java practice arena · Quiz, Debugging Arena, AI Coding Mentor, Code Lab, Learning Path and Streaks</footer>
 
 <script>
 const $=id=>document.getElementById(id);
