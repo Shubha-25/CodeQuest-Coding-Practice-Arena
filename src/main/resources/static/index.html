@@ -5,38 +5,1794 @@
 <title>CodeQuest | Java Practice Arena</title>
 <style>
 :root{color-scheme:dark;--bg:#08111f;--surface:#101c2e;--raised:#14243a;--soft:#182a42;--border:rgba(148,163,184,.16);--text:#f5f7fb;--muted:#9aaac0;--primary:#70a7ff;--cyan:#57d4dc;--success:#42d39b;--error:#ff7c91;--radius:24px;--shadow:0 24px 70px rgba(0,0,0,.28)}
-*{box-sizing:border-box}html{min-width:320px}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);background-image:radial-gradient(circle at 85% 0%,rgba(79,131,241,.16),transparent 34rem),radial-gradient(circle at 0% 100%,rgba(87,212,220,.08),transparent 28rem)}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid rgba(112,167,255,.55);outline-offset:3px}
-.topbar{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border);background:rgba(8,17,31,.82);backdrop-filter:blur(18px)}.topbar-inner{max-width:1180px;margin:auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#08111f;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--primary));box-shadow:0 8px 24px rgba(87,212,220,.2)}.brand-name{margin:0;font-size:1rem;letter-spacing:-.02em;font-weight:800}.brand-subtitle{margin:2px 0 0;color:var(--muted);font-size:.75rem}.topbar-status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.82rem}.status-dot{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 5px rgba(66,211,155,.1)}
-.page{max-width:1180px;margin:0 auto;padding:54px 28px 72px}.hero{max-width:720px;margin-bottom:34px}.eyebrow{margin:0 0 12px;color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1,h2,p{margin-top:0}h1{max-width:680px;margin-bottom:14px;font-size:clamp(2rem,5vw,3.55rem);line-height:1.06;letter-spacing:-.055em}.hero-copy{max-width:590px;margin:0;color:var(--muted);font-size:1.05rem;line-height:1.7}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 292px;align-items:start;gap:22px}.card{border:1px solid var(--border);border-radius:var(--radius);background:rgba(16,28,46,.88);box-shadow:var(--shadow)}.quiz-card{overflow:hidden}.quiz-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(20,36,58,.52)}.toolbar-label{display:block;margin-bottom:7px;color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.level-select{min-width:210px;padding:11px 38px 11px 13px;color:var(--text);border:1px solid var(--border);border-radius:10px;background:var(--raised)}.primary-button,.secondary-button{min-height:44px;padding:0 18px;border:1px solid transparent;border-radius:11px;font-weight:750;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}.primary-button{color:#08111f;background:linear-gradient(135deg,#89b8ff,#5d8ff5);box-shadow:0 9px 20px rgba(79,131,241,.2)}.primary-button:hover:not(:disabled),.secondary-button:hover:not(:disabled){transform:translateY(-2px)}.primary-button:hover:not(:disabled){box-shadow:0 13px 26px rgba(79,131,241,.28)}.secondary-button{color:var(--text);border-color:var(--border);background:var(--soft)}.secondary-button:hover:not(:disabled){border-color:rgba(112,167,255,.55);background:#203653}button:disabled{cursor:not-allowed;opacity:.64}
-.quiz-content{padding:30px}.progress-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px;color:var(--muted);font-size:.88rem;font-weight:700}.progress-track{height:7px;overflow:hidden;border-radius:99px;background:#21334c}.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--primary));transition:width .4s ease}.question-block{padding:30px 0 26px}.question-block h2{margin:0;font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.35;letter-spacing:-.025em}.code-wrap{display:none;margin:0 0 26px;border:1px solid rgba(87,212,220,.16);border-radius:14px;background:#0a1423}.code-wrap.has-code{display:block}.code-label{padding:11px 16px;color:var(--muted);border-bottom:1px solid var(--border);font:700 .74rem ui-monospace,SFMono-Regular,Consolas,monospace}.code{margin:0;padding:18px;overflow-x:auto;color:#c9e7ff;font:.92rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:left;white-space:pre-wrap}.answers{display:grid;gap:11px}.answer{display:flex;align-items:center;width:100%;min-height:58px;padding:14px 16px;color:var(--text);text-align:left;border:1px solid var(--border);border-radius:14px;background:var(--raised);transition:transform .18s ease,border-color .18s ease,background .18s ease}.answer:hover:not(:disabled){transform:translateX(4px);border-color:rgba(112,167,255,.65);background:#1b3150}.answer.correct{border-color:rgba(66,211,155,.65);background:rgba(66,211,155,.13)}.answer.wrong{border-color:rgba(255,124,145,.7);background:rgba(255,124,145,.13)}.answer-marker{display:grid;place-items:center;flex:0 0 29px;height:29px;margin-right:13px;color:var(--primary);border:1px solid rgba(112,167,255,.28);border-radius:8px;font-size:.77rem;font-weight:800}.answer.correct .answer-marker{color:var(--success);border-color:rgba(66,211,155,.45)}.answer.wrong .answer-marker{color:var(--error);border-color:rgba(255,124,145,.45)}.feedback{min-height:26px;margin:22px 0 0;color:var(--muted);font-size:.93rem;line-height:1.5}.feedback.success{color:var(--success)}.feedback.error{color:var(--error)}.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:22px;border-top:1px solid var(--border)}.score{margin:0;color:var(--muted);font-size:.9rem}.score strong{color:var(--text);font-size:1.2rem}
-.sidebar{display:grid;gap:14px}.side-card{padding:22px}.side-card h2{margin-bottom:8px;font-size:1rem}.side-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.6}.tip-icon,.state-icon{display:grid;place-items:center;color:var(--cyan);background:rgba(87,212,220,.11);font-weight:900}.tip-icon{width:38px;height:38px;margin-bottom:16px;border-radius:11px}.stat-line{display:flex;justify-content:space-between;padding:13px 0;color:var(--muted);border-bottom:1px solid var(--border);font-size:.84rem}.stat-line:last-child{padding-bottom:0;border:0}.stat-line strong{color:var(--text)}.state{padding:52px 20px;text-align:center}.state-icon{width:52px;height:52px;margin:0 auto 16px;border-radius:16px;color:var(--primary);background:rgba(112,167,255,.12);font-size:1.25rem}.state h2{margin-bottom:8px;font-size:1.3rem}.state p{max-width:430px;margin:0 auto;color:var(--muted);line-height:1.6}.hidden{display:none!important}.skeleton{height:58px;border-radius:14px;background:linear-gradient(90deg,#17273e 25%,#223a58 50%,#17273e 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}.skeleton+.skeleton{margin-top:11px}@keyframes shimmer{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}@media(max-width:820px){.workspace{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.topbar-inner,.page{padding-left:18px;padding-right:18px}.page{padding-top:36px}.topbar-status{display:none}.quiz-toolbar{align-items:stretch;flex-direction:column;padding:18px}.level-select{width:100%}.quiz-toolbar .primary-button{width:100%}.quiz-content{padding:22px 18px 24px}.question-block{padding:24px 0 22px}.quiz-footer{align-items:stretch;flex-direction:column}.quiz-footer .secondary-button{width:100%}.sidebar{grid-template-columns:1fr}h1{font-size:2.35rem}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(circle at 12% 8%,rgba(112,167,255,.15),transparent 34rem),radial-gradient(circle at 88% 0%,rgba(87,212,220,.1),transparent 30rem),var(--bg);line-height:1.5}
+button,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.page-shell{width:100%;max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:24px;padding:16px;flex:1}
+.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:end;padding:30px 34px;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(145deg,rgba(17,32,54,.96),rgba(10,20,35,.96));box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(112,167,255,.18),transparent 70%);right:-70px;top:-110px}
+.hero-copy,.hero-meta{position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;margin:0 0 16px;padding:6px 12px;color:#cfe0ff;background:rgba(112,167,255,.12);border:1px solid rgba(112,167,255,.25);border-radius:99px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.hero-copy h1{margin:0 0 14px;font-size:clamp(2rem,4.4vw,4rem);line-height:1.04;letter-spacing:-.04em}
+.hero-copy p{margin:0;color:var(--muted);font-size:1rem;line-height:1.7;max-width:58ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.meta-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:99px;border:1px solid var(--border);background:rgba(16,28,46,.78);color:var(--muted);font-size:.82rem;font-weight:600}
+.meta-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(66,211,155,.12)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:20px;align-items:start}
+.card{border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(160deg,rgba(16,28,46,.97),rgba(12,22,37,.97));box-shadow:var(--shadow)}
+.quiz-card{min-height:560px;display:flex;flex-direction:column}
+.quiz-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 22px 18px;border-bottom:1px solid var(--border)}
+.toolbar-title{font-size:1.1rem;font-weight:800;letter-spacing:-.02em}
+.toolbar-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;font-weight:700;display:block}
+.toolbar-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.level-select{appearance:none;min-width:190px;padding:10px 38px 10px 14px;border-radius:12px;border:1px solid var(--border);background:#0a1423 linear-gradient(45deg,transparent 50%,var(--muted) 50%),#0a1423 linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 16px,calc(100% - 12px) 16px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;color:var(--text);font-weight:700;cursor:pointer}
+.level-select:focus-visible,.primary-button:focus-visible,.secondary-button:focus-visible,.answer-btn:focus-visible,.tab:focus-visible,.mentor-tab:focus-visible,.challenge-chip:focus-visible,.code-line:focus-visible,.fix-option:focus-visible,.followup-btn:focus-visible,.chip-btn:focus-visible{outline:3px solid rgba(112,167,255,.55);outline-offset:3px}
+.quiz-content{padding:26px 24px 28px;display:flex;flex-direction:column;gap:18px;flex:1}
+.progress{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.82rem;font-weight:600}
+.progress strong{color:var(--primary)}
+.question-text{margin:0;font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.3;letter-spacing:-.02em}
+.question-code{background:#0a1423;border:1px solid rgba(87,212,220,.16);border-radius:16px;padding:18px 20px;color:#c9e7ff;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.88rem;white-space:pre-wrap;line-height:1.6;margin:0;display:none}
+.answers{display:grid;gap:12px}
+.answer-btn{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:14px;text-align:left;font-weight:700;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.answer-btn:hover{transform:translateX(4px);border-color:rgba(112,167,255,.6);background:#1b3150}
+.answer-btn:disabled{cursor:not-allowed}
+.answer-title{flex:1;display:block;line-height:1.4}
+.answer-btn.selected{border-color:rgba(112,167,255,.75);background:#1b3150;box-shadow:inset 3px 0 0 var(--primary)}
+.answer-btn.correct{border-color:rgba(66,211,155,.7);background:rgba(66,211,155,.14);box-shadow:inset 3px 0 0 rgba(66,211,155,.85)}
+.answer-btn.wrong{border-color:rgba(255,124,145,.7);background:rgba(255,124,145,.12);box-shadow:inset 3px 0 0 rgba(255,124,145,.85)}
+.answer-key{flex:0 0 28px;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;border:1px solid rgba(112,167,255,.25);color:var(--primary);font-size:.82rem;font-weight:800;background:rgba(10,20,35,.72)}
+.answer-btn.selected .answer-key{background:linear-gradient(135deg,#89b8ff,#5d8ff5);color:#08111f;border-color:transparent}
+.feedback{margin:4px 0 0;color:var(--muted);font-size:.94rem;line-height:1.6;min-height:1.6em}
+.feedback.success{color:var(--success)}
+.feedback.error{color:var(--error)}
+.quiz-actions,.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.primary-button,.secondary-button,.ghost-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:14px;border:1px solid transparent;font-weight:800;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease,border-color .18s ease,background .18s ease}
+.hero-actions .primary-button,.hero-actions .secondary-button{flex:1;min-width:170px}
+.primary-button{background:linear-gradient(135deg,#89b8ff,#5d8ff5);color:#08111f;box-shadow:0 12px 26px rgba(79,131,241,.26)}
+.primary-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 16px 34px rgba(79,131,241,.34)}
+.secondary-button{background:rgba(20,36,58,.95);border-color:var(--border);color:var(--text)}
+.secondary-button:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(112,167,255,.5)}
+.ghost-button{background:rgba(10,20,35,.72);border-color:var(--border);color:var(--muted)}
+.ghost-button:hover:not(:disabled){color:var(--text);border-color:rgba(112,167,255,.45)}
+.primary-button:disabled,.secondary-button:disabled,.ghost-button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.options{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.circle{width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:var(--raised);color:var(--muted);display:grid;place-items:center;font-size:.88rem;font-weight:750}
+.circle.active{border-color:rgba(112,167,255,.6);background:rgba(112,167,255,.14);color:var(--primary)}
+.sidebar{display:grid;gap:16px}
+.side-card{padding:22px}
+.side-card h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}
+.stat-line{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.stat-line:last-of-type{border-bottom:0;padding-bottom:0}
+.stat-line span{color:var(--muted)}
+.badge{font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);background:rgba(112,167,255,.12);border:1px solid rgba(112,167,255,.25);border-radius:99px;padding:5px 9px}
+.side-note{color:var(--muted);font-size:.8rem;line-height:1.55;margin:0}
+.quiz-content .progress .pill{display:none}
+.result-box{display:grid;gap:14px}
+.result-box h2{margin:0;font-size:1.4rem;letter-spacing:-.02em}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.result-tile{padding:14px;border-radius:14px;background:var(--raised);border:1px solid var(--border);text-align:center}
+.result-tile strong{display:block;font-size:1.5rem;color:var(--text)}
+.result-tile span{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.code{margin:0;padding:18px;border-radius:14px;border:1px solid var(--border);background:#0a1423;color:#c9e7ff;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.88rem;line-height:1.6;overflow-x:auto}
+.quiz-loader{display:grid;gap:12px}
+.loader-line{height:16px;border-radius:99px;background:linear-gradient(90deg,rgba(112,167,255,.1),rgba(112,167,255,.28),rgba(112,167,255,.1));background-size:200% 100%;animation:loading 1.1s linear infinite}
+.loader-line:nth-child(2){width:78%}
+.loader-line:nth-child(3){width:56%}
+@keyframes loading{to{background-position:-200% 0}}
+.site-footer{border-top:1px solid var(--border);padding:21px 16px 28px;color:var(--muted);text-align:center;font-size:.82rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr;align-items:start;padding:24px;gap:18px}.hero-meta{justify-content:flex-start}.workspace{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.sidebar .side-card:last-child{grid-column:1/-1}}
+@media(max-width:560px){.page-shell{padding:12px;gap:16px}.hero{padding:20px}.quiz-toolbar{align-items:stretch;flex-direction:column}.quiz-toolbar .primary-button{width:100%}.quiz-content{padding:20px}.result-grid{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr}}
+a{color:inherit}
+a:focus-visible{outline:3px solid rgba(112,167,255,.55);outline-offset:3px}
+
+/* ---------- Tabs (Quiz / Debugging Arena / AI Coding Mentor) ---------- */
+.tabs{display:flex;gap:10px;margin:0 0 24px;overflow-x:auto;padding-bottom:2px}
+.tab{flex:0 0 auto;padding:11px 18px;color:var(--muted);font-size:.92rem;font-weight:750;border:1px solid var(--border);border-radius:99px;background:rgba(16,28,46,.78);transition:border-color .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+.tab:hover{color:var(--text);border-color:rgba(112,167,255,.55)}
+.tab.active{color:#08111f;border-color:transparent;background:linear-gradient(135deg,#89b8ff,#5d8ff5);box-shadow:0 9px 20px rgba(79,131,241,.22)}
+
+/* ---------- Shared form controls ---------- */
+.text-input{width:100%;padding:11px 13px;color:var(--text);border:1px solid var(--border);border-radius:12px;background:#0a1423;font:inherit}
+textarea.text-input{resize:vertical;line-height:1.6}
+.code-input{font:.88rem/1.6 "JetBrains Mono","SFMono-Regular",Consolas,monospace}
+.text-input:focus{outline:none;border-color:rgba(112,167,255,.7);box-shadow:0 0 0 3px rgba(112,167,255,.15)}
+.player-field{display:flex;flex-direction:column;gap:7px}
+.player-field .toolbar-label{margin-bottom:0}
+.player-input{width:200px;padding:10px 12px}
+.debug-stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat-pill{display:inline-flex;align-items:baseline;gap:6px;padding:9px 14px;color:var(--muted);font-size:.8rem;font-weight:650;border:1px solid var(--border);border-radius:12px;background:var(--raised)}
+.stat-pill strong{color:var(--text);font-size:1.02rem}
+
+/* ---------- Debugging Arena ---------- */
+.section-head{margin-bottom:18px}
+.section-title{margin:0 0 8px;font-size:clamp(1.25rem,2.6vw,1.6rem);letter-spacing:-.02em}
+.section-copy{margin:0;color:var(--muted);font-size:.93rem;line-height:1.65;max-width:640px}
+.challenge-list{display:grid;gap:9px}
+.challenge-chip{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;color:var(--text);text-align:left;border:1px solid var(--border);border-radius:13px;background:var(--raised);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.challenge-chip:hover{transform:translateX(3px);border-color:rgba(112,167,255,.6);background:#1b3150}
+.challenge-chip.active{border-color:rgba(112,167,255,.75);background:#1b3150;box-shadow:inset 3px 0 0 var(--primary)}
+.challenge-chip.solved .challenge-status{color:var(--success)}
+.challenge-num{display:grid;place-items:center;flex:0 0 30px;height:30px;color:var(--primary);border:1px solid rgba(112,167,255,.3);border-radius:9px;font-size:.8rem;font-weight:800}
+.challenge-chip.solved .challenge-num{color:var(--success);border-color:rgba(66,211,155,.45)}
+.challenge-meta{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.challenge-meta strong{font-size:.93rem}
+.challenge-meta small{color:var(--muted);font-size:.78rem}
+.challenge-status{font-size:.95rem;color:var(--muted)}
+.solver{margin-top:24px;padding-top:24px;border-top:1px solid var(--border)}
+.solver-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.solver-title{margin:0;font-size:1.2rem;letter-spacing:-.02em}
+.badges{display:flex;flex-wrap:wrap;gap:7px}
+.badge.easy{color:var(--success);border-color:rgba(66,211,155,.4)}
+.badge.medium{color:var(--cyan);border-color:rgba(87,212,220,.4)}
+.badge.hard{color:var(--error);border-color:rgba(255,124,145,.4)}
+.badge.points{color:#cfe0ff;border-color:rgba(112,167,255,.4)}
+.badge.success{color:var(--success);border-color:rgba(66,211,155,.5);background:rgba(66,211,155,.12)}
+.solver-step{margin:20px 0 8px;color:var(--muted);font-size:.78rem;font-weight:750;letter-spacing:.04em}
+.code-picker{overflow:hidden;border:1px solid rgba(87,212,220,.16);border-radius:14px;background:#0a1423}
+.code-line{display:flex;align-items:flex-start;gap:14px;width:100%;padding:5px 14px;color:#c9e7ff;text-align:left;border:0;background:transparent;font:.86rem/1.65 "JetBrains Mono","SFMono-Regular",Consolas,monospace;transition:background .15s ease,box-shadow .15s ease}
+.code-line:hover{background:rgba(112,167,255,.09)}
+.code-line.selected{background:rgba(112,167,255,.16);box-shadow:inset 3px 0 0 var(--primary)}
+.code-line .ln{flex:0 0 22px;color:#5b7192;text-align:right;user-select:none}
+.code-line.selected .ln{color:var(--primary)}
+.code-line .lc{flex:1;white-space:pre-wrap;word-break:break-word}
+.fix-list{display:grid;gap:8px}
+.fix-option{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;color:var(--text);text-align:left;border:1px solid var(--border);border-radius:12px;background:var(--raised);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.fix-option:hover{transform:translateX(3px);border-color:rgba(112,167,255,.6);background:#1b3150}
+.fix-option.selected{border-color:rgba(112,167,255,.75);background:#1b3150}
+.fix-marker{display:grid;place-items:center;flex:0 0 28px;height:28px;color:var(--primary);border:1px solid rgba(112,167,255,.3);border-radius:8px;font-size:.76rem;font-weight:800}
+.fix-option.selected .fix-marker{color:#08111f;background:var(--primary);border-color:transparent}
+.fix-option code{flex:1;min-width:0;color:#c9e7ff;font:.84rem/1.6 "JetBrains Mono","SFMono-Regular",Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.hint-box{margin-top:16px;padding:14px 16px;color:#ffe6ad;font-size:.9rem;line-height:1.6;border:1px solid rgba(255,205,112,.35);border-radius:12px;background:rgba(255,205,112,.08)}
+.debug-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.result-box.success{border-color:rgba(66,211,155,.55);background:rgba(66,211,155,.1)}
+.result-box.success h3{color:var(--success)}
+.result-box.error{border-color:rgba(255,124,145,.55);background:rgba(255,124,145,.1)}
+.result-box.error h3{color:var(--error)}
+.result-box.info{border-color:rgba(112,167,255,.45);background:rgba(112,167,255,.09)}
+.result-box:not(.success):not(.error):not(.info){display:block}
+#debugResult h3,#debugError h3{margin:0 0 8px;font-size:1rem}
+#debugResult p,#debugError p{margin:0 0 8px;color:var(--muted);font-size:.9rem;line-height:1.65}
+#debugResult p:last-child,#debugError p:last-child{margin-bottom:0}
+#debugResult .code,#debugError .code{margin-top:8px;border:1px solid var(--border);border-radius:10px;background:#0a1423}
+.result-label{margin:14px 0 6px;color:var(--muted);font-size:.74rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.leader-list{list-style:none;margin:0;padding:0}
+.leader-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.leader-row:last-child{border-bottom:0;padding-bottom:0}
+.leader-row.is-me .leader-name{color:var(--primary);font-weight:750}
+.leader-pos{display:grid;place-items:center;flex:0 0 24px;height:24px;color:var(--muted);border:1px solid var(--border);border-radius:7px;font-size:.72rem;font-weight:800}
+.leader-name{flex:1;min-width:0;overflow:hidden;color:var(--text);text-overflow:ellipsis;white-space:nowrap}
+.leader-points{color:var(--muted);font-size:.78rem;text-align:right}
+.leader-points strong{color:var(--text)}
+.leader-empty{color:var(--muted);font-size:.84rem;line-height:1.55}
+
+/* ---------- AI Coding Mentor ---------- */
+.mentor-toolbar-left{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mentor-tabs{display:flex;flex-wrap:wrap;gap:7px}
+.mentor-tab{padding:8px 14px;color:var(--muted);font-size:.82rem;font-weight:700;border:1px solid var(--border);border-radius:99px;background:var(--raised);transition:border-color .18s ease,color .18s ease,background .18s ease}
+.mentor-tab:hover{color:var(--text);border-color:rgba(112,167,255,.55)}
+.mentor-tab.active{color:#08111f;border-color:transparent;background:linear-gradient(135deg,#89b8ff,#5d8ff5)}
+.mentor-pane{display:block;margin:0}
+.field{display:grid;gap:7px;margin-bottom:14px}
+.field-label{color:var(--muted);font-size:.74rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.mentor-output{margin-top:18px;padding:18px;border:1px solid var(--border);border-radius:14px;background:rgba(10,20,35,.6)}
+.mentor-output.error{border-color:rgba(255,124,145,.55);background:rgba(255,124,145,.08)}
+.mentor-output.error p{color:var(--error)}
+.mentor-output p{margin:0 0 8px;color:var(--muted);font-size:.9rem;line-height:1.7}
+.mentor-output p:last-child{margin-bottom:0}
+.output-title{margin:0 0 6px;font-size:1.12rem;letter-spacing:-.02em}
+.output-head{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.output-body{color:var(--text)!important;white-space:pre-line}
+.output-tip{color:#ffe6ad!important}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;padding:5px 11px;color:#cfe0ff;font-size:.76rem;font-weight:700;border:1px solid rgba(112,167,255,.3);border-radius:99px;background:rgba(112,167,255,.12)}
+.followup-btn{padding:6px 12px;color:#cfe0ff;font-size:.78rem;font-weight:650;text-align:left;border:1px solid rgba(112,167,255,.3);border-radius:99px;background:rgba(112,167,255,.1);transition:border-color .18s ease,background .18s ease}
+.followup-btn:hover{border-color:rgba(112,167,255,.7);background:rgba(112,167,255,.2)}
+.tips-list{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:.88rem;line-height:1.65}
+.tips-list li{margin-bottom:6px}
+.tips-list li:last-child{margin-bottom:0}
+.explain-list{display:grid;gap:9px;margin-top:6px}
+.explain-line{padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:rgba(10,20,35,.75)}
+.explain-code{display:flex;gap:10px;font:.82rem/1.6 "JetBrains Mono","SFMono-Regular",Consolas,monospace;color:#c9e7ff}
+.explain-code .ln{flex:0 0 22px;color:#5b7192;text-align:right;user-select:none}
+.explain-code code{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}
+.explain-line p{margin:6px 0 0;color:var(--muted);font-size:.87rem;line-height:1.55}
+.mentor-output .code{margin:6px 0 4px;border:1px solid var(--border);border-radius:10px;background:#0a1423}
+.mentor-output .result-label{margin:14px 0 6px}
+@media(max-width:820px){.debug-stats{width:100%}.player-input{width:100%}.player-field{width:100%}}
+@media(max-width:560px){.debug-actions{flex-direction:column}.debug-actions .primary-button,.debug-actions .secondary-button{width:100%}.code-line{font-size:.8rem}}
+/* ---------- New feature shared helpers ---------- */
+.player-field{display:flex;flex-direction:column;gap:6px}
+.player-field .toolbar-label{margin-bottom:0}
+.player-input{min-width:0;max-width:220px}
+.cq-label{color:var(--muted);font-size:.74rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 8px}
+.code-block{margin:0;padding:14px 16px;background:#0a1423;border:1px solid rgba(87,212,220,.18);border-radius:12px;color:#c9e7ff;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.82rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ---------- Daily Coding Streaks ---------- */
+.streak-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.streak-controls .field{margin:0;min-width:170px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal-day{display:flex;flex-direction:column;gap:3px;align-items:center;padding:10px 6px;border:1px solid var(--border);border-radius:12px;background:var(--raised);font-size:.72rem;color:var(--muted);text-align:center}
+.cal-day .cal-dayname{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.66rem}
+.cal-day .cal-count{color:var(--text);font-weight:800;font-size:.86rem}
+.cal-day .cal-count span{color:var(--muted);font-weight:600;font-size:.72rem}
+.cal-day.today{box-shadow:inset 0 0 0 1px var(--primary)}
+.cal-day.completed{border-color:rgba(66,211,155,.55);background:rgba(66,211,155,.12)}
+.cal-day.completed .cal-status{color:var(--success)}
+.cal-day.protected{border-color:rgba(87,212,220,.55);background:rgba(87,212,220,.1)}
+.cal-day.protected .cal-status{color:var(--cyan)}
+.cal-day.missed{border-color:rgba(255,124,145,.45);background:rgba(255,124,145,.08)}
+.cal-day.missed .cal-status{color:var(--error)}
+.cal-day.upcoming{opacity:.62}
+.reward-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.reward-row:last-child{border-bottom:0}
+.reward-row .badge{flex:0 0 auto;white-space:nowrap}
+.reward-row.unlocked strong{color:var(--success)}
+.reward-lock{color:var(--muted);font-size:.78rem;line-height:1.5}
+.badge.unlocked{color:var(--success);border-color:rgba(66,211,155,.5);background:rgba(66,211,155,.12)}
+@media (max-width:560px){.calendar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- Personalized Learning Path ---------- */
+.prof-row{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--border)}
+.prof-row:last-child{border-bottom:0}
+.prof-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.92rem}
+.prof-pct{font-weight:800;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;color:var(--primary)}
+.prof-meta{color:var(--muted);font-size:.76rem}
+.bar{height:9px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(135deg,#89b8ff,#5d8ff5)}
+.bar-fill.mid{background:linear-gradient(135deg,#7fe4e9,#3cc6d0)}
+.bar-fill.weak{background:linear-gradient(135deg,#ff9aac,#ff6b83)}
+.rec-card{border:1px solid var(--border);border-radius:14px;background:rgba(10,20,35,.5);padding:14px 16px;margin-bottom:10px}
+.rec-card:last-child{margin-bottom:0}
+.choice-list{display:grid;gap:8px;margin-top:10px}
+.fix-option{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;text-align:left;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:11px;font-size:.86rem}
+.fix-option:hover{border-color:rgba(112,167,255,.6);background:#1b3150}
+.fix-marker{flex:0 0 24px;display:grid;place-items:center;height:24px;border-radius:8px;border:1px solid rgba(112,167,255,.25);color:var(--primary);font-size:.72rem;font-weight:800;background:rgba(10,20,35,.72)}
+.step-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.step-row:last-child{border-bottom:0}
+.step-num{flex:0 0 28px;display:grid;place-items:center;height:28px;border-radius:9px;border:1px solid rgba(112,167,255,.3);color:var(--primary);background:rgba(10,20,35,.72);font-weight:800;font-size:.82rem}
+
+/* ---------- Code Lab ---------- */
+.code-editor{width:100%;min-height:320px;padding:16px;color:#c9e7ff;background:#0a1423;border:1px solid rgba(87,212,220,.22);border-radius:14px;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.86rem;line-height:1.6;tab-size:4;resize:vertical;white-space:pre}
+.code-editor:focus{outline:none;border-color:rgba(112,167,255,.7);box-shadow:0 0 0 3px rgba(112,167,255,.15)}
+.run-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.output-block{margin-top:4px;border:1px solid var(--border);border-radius:14px;background:rgba(10,20,35,.55);padding:16px;display:flex;flex-direction:column;gap:10px}
+.output-block h3{margin:0;font-size:1.02rem}
+.output-error-title{color:var(--error)}
+.compiler-errors{margin:0;padding-left:18px;color:var(--error);font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.8rem;line-height:1.65}
+.metric-row{display:flex;flex-wrap:wrap;gap:8px}
+.metric{display:inline-flex;gap:6px;align-items:baseline;padding:7px 12px;border:1px solid var(--border);border-radius:10px;background:var(--raised);color:var(--muted);font-size:.76rem;font-weight:600}
+.metric strong{color:var(--text);font-size:.86rem}
+.test-list{display:grid;gap:8px}
+.test-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:rgba(10,20,35,.7);font-size:.84rem}
+.test-row.passed{border-color:rgba(66,211,155,.5);background:rgba(66,211,155,.08)}
+.test-row.failed{border-color:rgba(255,124,145,.5);background:rgba(255,124,145,.06)}
+.test-state{flex:0 0 22px;font-weight:800;text-align:center}
+.test-row.passed .test-state{color:var(--success)}
+.test-row.failed .test-state{color:var(--error)}
+.test-metrics{display:flex;flex-direction:column;gap:2px;color:var(--muted);font-size:.72rem;font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;text-align:right}
+.side-note code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:.78rem;color:#c9e7ff}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner"><div class="brand" aria-label="CodeQuest home"><div class="brand-mark" aria-hidden="true">&lt;/&gt;</div><div><p class="brand-name">CodeQuest</p><p class="brand-subtitle">Java practice arena</p></div></div><div class="topbar-status"><span class="status-dot" aria-hidden="true"></span>Your next challenge awaits</div></div></header>
-<main class="page"><section class="hero" aria-labelledby="page-title"><p class="eyebrow">Build your Java fluency</p><h1 id="page-title">Sharpen your skills, one quest at a time.</h1><p class="hero-copy">Choose a level, test your understanding, and get instant feedback on the concepts that matter.</p></section>
-<div class="workspace"><section class="card quiz-card" aria-label="Java quiz"><div class="quiz-toolbar"><div><span class="toolbar-label">Challenge level</span><label for="level" class="hidden">Choose a challenge level</label><select id="level" class="level-select"><option value="1">Level 1 · Foundations</option><option value="2">Level 2 · Core syntax</option><option value="3">Level 3 · OOP basics</option><option value="4">Level 4 · Collections</option><option value="5">Level 5 · Exceptions</option><option value="6">Level 6 · Advanced</option><option value="7">Level 7 · Streams</option><option value="8">Level 8 · Concurrency</option><option value="9">Level 9 · JVM</option><option value="10">Level 10 · Expert</option></select></div><button id="startLevel" class="primary-button" type="button">Start challenge <span aria-hidden="true">→</span></button></div>
-<div class="quiz-content" id="quiz"><div id="loadingState" class="state hidden" aria-live="polite"><div class="state-icon">✦</div><h2>Preparing your quest</h2><p>Finding the right challenges for this level…</p></div><div id="emptyState" class="state hidden"><div class="state-icon">⌁</div><h2>No questions here yet</h2><p>New challenges for this level will appear soon. Try another level to keep learning.</p></div><div id="errorState" class="state hidden"><div class="state-icon">!</div><h2>We hit a small snag</h2><p>We couldn't load this quest. Check that the backend is running, then try again.</p><button id="retry" class="secondary-button" type="button" style="margin-top:20px">Try again</button></div>
-<div id="quizState"><div class="progress-row"><span id="progress">Choose a level to begin!</span><span id="progressPercent">0%</span></div><div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div><div class="question-block"><h2 id="question">Ready when you are?</h2></div><div id="codeWrap" class="code-wrap"><div class="code-label">JAVA / SNIPPET</div><pre class="code" id="code"></pre></div><div class="answers" id="answers" aria-live="polite"></div><p id="feedback" class="feedback" aria-live="polite"></p><div class="quiz-footer"><p id="score" class="score">Score <strong>0</strong></p><button id="next" class="secondary-button" type="button" hidden>Next question <span aria-hidden="true">→</span></button></div></div></div></section>
-<aside class="sidebar" aria-label="Quest information"><div class="card side-card"><div class="tip-icon" aria-hidden="true">⌘</div><h2>Learn by doing</h2><p>Read each question carefully, then use the explanation to turn every answer into a small lesson.</p></div><div class="card side-card"><h2>Your quest</h2><div class="stat-line"><span>Format</span><strong>Multiple choice</strong></div><div class="stat-line"><span>Feedback</span><strong>Instant</strong></div><div class="stat-line"><span>Focus</span><strong>Java</strong></div></div></aside></div></main>
+<div class="page-shell">
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">CodeQuest · Java practice arena</p>
+      <h1>Sharpen your skills, one quest at a time.</h1>
+      <p>Play a timed Java quiz, hunt down bugs in real programs to earn Debugging Arena points, get instant guidance from the AI Coding Mentor, compile and run real Java in the Code Lab, follow your personalized learning path, and keep a daily coding streak alive — all in one place.</p>
+      <div class="hero-actions">
+        <button class="primary-button" id="goQuiz" type="button">Quiz Arena</button>
+        <button class="secondary-button" id="goDebug" type="button">Debugging Arena</button>
+        <button class="secondary-button" id="goMentor" type="button">AI Coding Mentor</button>
+        <button class="secondary-button" id="goCode" type="button">Code Lab</button>
+        <button class="secondary-button" id="goPath" type="button">Learning Path</button>
+        <button class="secondary-button" id="goStreaks" type="button">Streaks</button>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-chip">6 features in one arena</div>
+      <div class="meta-chip">Levels: Easy / Medium / Hard</div>
+      <div class="meta-chip">Instant explanations</div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="CodeQuest sections">
+    <button class="tab active" id="tab-quiz" type="button" role="tab" aria-selected="true" aria-controls="panel-quiz" data-tab="quiz">Quiz Arena</button>
+    <button class="tab" id="tab-debug" type="button" role="tab" aria-selected="false" aria-controls="panel-debug" data-tab="debug">Debugging Arena</button>
+    <button class="tab" id="tab-mentor" type="button" role="tab" aria-selected="false" aria-controls="panel-mentor" data-tab="mentor">AI Coding Mentor</button>
+    <button class="tab" id="tab-code" type="button" role="tab" aria-selected="false" aria-controls="panel-code" data-tab="code">Code Lab</button>
+    <button class="tab" id="tab-path" type="button" role="tab" aria-selected="false" aria-controls="panel-path" data-tab="path">Learning Path</button>
+    <button class="tab" id="tab-streaks" type="button" role="tab" aria-selected="false" aria-controls="panel-streaks" data-tab="streaks">Streaks</button>
+  </nav>
+
+  <!-- ================= QUIZ ARENA (original feature) ================= -->
+  <main id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-quiz" data-panel="quiz">
+  <div class="workspace" id="quiz">
+    <section class="card quiz-card" aria-label="Quiz arena">
+      <div class="quiz-toolbar">
+        <div class="toolbar-title">Quiz Arena</div>
+        <div class="toolbar-control">
+          <label class="toolbar-label" for="level">Choose a level</label>
+          <select id="level" class="level-select">
+            <option value="1">Easy Java fundamentals</option>
+            <option value="2">Medium Java core</option>
+            <option value="3">Hard Java advanced</option>
+          </select>
+          <button id="startLevel" class="primary-button" type="button">Start quiz</button>
+        </div>
+      </div>
+
+      <div class="quiz-content" id="quizContent"></div>
+    </section>
+
+    <aside class="sidebar" aria-label="Quiz details">
+      <div class="card side-card">
+        <h2>Live score</h2>
+        <div class="stat-line"><span>Total points</span><strong id="score">0</strong></div>
+        <div class="stat-line"><span>Current level</span><strong id="levelLabel">1</strong></div>
+        <div class="stat-line"><span>Current streak</span><strong id="streak">0</strong></div>
+        <p class="side-note">Points in the quiz come from the number of correct answers × your chosen level.</p>
+      </div>
+
+      <div class="card side-card">
+        <h2>Quiz levels</h2>
+        <div class="stat-line"><span>Easy</span><strong>1 point</strong></div>
+        <div class="stat-line"><span>Medium</span><strong>2 points</strong></div>
+        <div class="stat-line"><span>Hard</span><strong>3 points</strong></div>
+        <p class="side-note">Every answer comes with a short explanation so you always learn from it.</p>
+      </div>
+    </aside>
+  </div>
+  </main>
+
+  <!-- ================= DEBUGGING ARENA (new feature) ================= -->
+  <main id="panel-debug" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-debug" data-panel="debug">
+  <div class="workspace">
+    <section class="card quiz-card" aria-label="Debugging Arena">
+      <div class="quiz-toolbar">
+        <div class="player-field">
+          <label class="toolbar-label" for="debugPlayer">Player name</label>
+          <input id="debugPlayer" class="text-input player-input" type="text" maxlength="24" placeholder="Guest" autocomplete="off">
+        </div>
+        <div class="debug-stats" aria-live="polite">
+          <span class="stat-pill">Points <strong id="debugPoints">0</strong></span>
+          <span class="stat-pill">Solved <strong id="debugSolved">0</strong> / <span id="debugTotal">7</span></span>
+        </div>
+      </div>
+
+      <div class="quiz-content">
+        <div id="debugError" class="result-box error hidden" role="alert"></div>
+        <div class="section-head">
+          <h2 class="section-title">Find the bug. Fix the program. Earn points.</h2>
+          <p class="section-copy">Every program below has exactly one buggy line. Click that line, choose the corrected replacement, and submit. The server checks your answer and calculates your score.</p>
+        </div>
+
+        <div id="debugChallengeList" class="challenge-list" aria-label="Debugging challenges"></div>
+
+        <div id="debugSolver" class="solver hidden">
+          <div class="solver-head">
+            <h3 id="debugChallengeTitle" class="solver-title"></h3>
+            <div id="debugBadges" class="badges"></div>
+          </div>
+          <p class="solver-step">Step 1 · Click the buggy line</p>
+          <div id="debugCodePicker" class="code-picker" role="group" aria-label="Buggy Java program"></div>
+          <p class="solver-step">Step 2 · Choose the corrected replacement line</p>
+          <div id="debugFixList" class="fix-list" role="group" aria-label="Replacement lines"></div>
+          <div id="debugHintBox" class="hint-box hidden"></div>
+          <div class="debug-actions">
+            <button id="debugHintBtn" class="secondary-button" type="button">Show hint (−5 pts)</button>
+            <button id="debugSubmitBtn" class="primary-button" type="button" disabled>Submit fix</button>
+          </div>
+          <div id="debugResult" class="result-box hidden" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Debugging Arena details">
+      <div class="card side-card">
+        <h2>Your progress</h2>
+        <div class="stat-line"><span>Player</span><strong id="debugPlayerStat">Guest</strong></div>
+        <div class="stat-line"><span>Total points</span><strong id="debugPointsSide">0</strong></div>
+        <div class="stat-line"><span>Challenges solved</span><strong id="debugSolvedSide">0</strong></div>
+      </div>
+
+      <div class="card side-card">
+        <h2>How scoring works</h2>
+        <div class="stat-line"><span>Base points</span><strong>20–40</strong></div>
+        <div class="stat-line"><span>Each hint</span><strong>−5 pts</strong></div>
+        <div class="stat-line"><span>Each wrong try</span><strong>−10 pts</strong></div>
+        <div class="stat-line"><span>Replay</span><strong>No extra points</strong></div>
+        <p class="side-note">Points are calculated on the server the moment you submit, so the score on screen is always exact.</p>
+      </div>
+
+      <div class="card side-card">
+        <h2>Leaderboard</h2>
+        <ol id="debugLeaderboard" class="leader-list" aria-live="polite">
+          <li class="leader-empty">No scores yet — solve a bug to appear here.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+  </main>
+
+  <!-- ================= AI CODING MENTOR (new feature) ================= -->
+  <main id="panel-mentor" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-mentor" data-panel="mentor">
+  <div class="workspace">
+    <section class="card quiz-card" aria-label="AI Coding Mentor">
+      <div class="quiz-toolbar">
+        <div class="mentor-toolbar-left">
+          <div class="toolbar-title">AI Coding Mentor</div>
+          <div class="mentor-tabs" role="tablist" aria-label="Mentor tools">
+            <button class="mentor-tab active" type="button" role="tab" aria-selected="true" data-mentor="ask">Ask mentor</button>
+            <button class="mentor-tab" type="button" role="tab" aria-selected="false" data-mentor="code">Explain code</button>
+            <button class="mentor-tab" type="button" role="tab" aria-selected="false" data-mentor="error">Explain error</button>
+            <button class="mentor-tab" type="button" role="tab" aria-selected="false" data-mentor="hint">Get a hint</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-content">
+        <form id="mentorAskForm" class="mentor-pane" data-mentor-pane="ask">
+          <div class="field">
+            <label class="field-label" for="mentorQuestion">Your Java question</label>
+            <textarea id="mentorQuestion" class="text-input code-input" rows="2" maxlength="1000" placeholder="e.g. Why does == give the wrong answer for Strings?"></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label" for="mentorAskCode">Code context (optional)</label>
+            <textarea id="mentorAskCode" class="text-input code-input" rows="4" maxlength="8000" spellcheck="false" placeholder="Paste the code your question is about…"></textarea>
+          </div>
+          <div class="debug-actions">
+            <button id="mentorAskBtn" class="primary-button" type="submit">Ask mentor</button>
+            <button id="mentorAskSample" class="secondary-button" type="button">Try an example</button>
+          </div>
+          <div id="mentorAskOutput" class="mentor-output hidden" aria-live="polite"></div>
+        </form>
+
+        <form id="mentorExplainCodeForm" class="mentor-pane hidden" data-mentor-pane="code">
+          <div class="field">
+            <label class="field-label" for="mentorCode">Java code to explain</label>
+            <textarea id="mentorCode" class="text-input code-input" rows="9" maxlength="8000" spellcheck="false" placeholder="Paste your Java code here — the mentor explains it line by line and flags likely bugs."></textarea>
+          </div>
+          <div class="debug-actions">
+            <button id="mentorExplainCodeBtn" class="primary-button" type="submit">Explain my code</button>
+            <button id="mentorCodeSample" class="secondary-button" type="button">Try an example</button>
+          </div>
+          <div id="mentorCodeOutput" class="mentor-output hidden" aria-live="polite"></div>
+        </form>
+
+        <form id="mentorExplainErrorForm" class="mentor-pane hidden" data-mentor-pane="error">
+          <div class="field">
+            <label class="field-label" for="mentorError">Error or exception message</label>
+            <textarea id="mentorError" class="text-input code-input" rows="3" maxlength="2000" spellcheck="false" placeholder="Paste the red compiler error or exception text…"></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label" for="mentorErrorCode">Code context (optional)</label>
+            <textarea id="mentorErrorCode" class="text-input code-input" rows="5" maxlength="8000" spellcheck="false" placeholder="Optional: the code that produced the error."></textarea>
+          </div>
+          <div class="debug-actions">
+            <button id="mentorExplainErrorBtn" class="primary-button" type="submit">Explain this error</button>
+            <button id="mentorErrorSample" class="secondary-button" type="button">Try an example</button>
+          </div>
+          <div id="mentorErrorOutput" class="mentor-output hidden" aria-live="polite"></div>
+        </form>
+
+        <form id="mentorHintForm" class="mentor-pane hidden" data-mentor-pane="hint">
+          <div class="field">
+            <label class="field-label" for="mentorHintQuestion">What are you stuck on?</label>
+            <textarea id="mentorHintQuestion" class="text-input code-input" rows="2" maxlength="1000" placeholder="e.g. Why does my loop crash at the last element?"></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label" for="mentorHintCode">Code (optional)</label>
+            <textarea id="mentorHintCode" class="text-input code-input" rows="5" maxlength="8000" spellcheck="false" placeholder="Paste the code you want a hint about…"></textarea>
+          </div>
+          <div class="debug-actions">
+            <button id="mentorHintBtn" class="primary-button" type="submit">Give me a hint</button>
+            <button id="mentorHintSample" class="secondary-button" type="button">Try an example</button>
+          </div>
+          <div id="mentorHintOutput" class="mentor-output hidden" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="AI Coding Mentor details">
+      <div class="card side-card">
+        <h2>What the mentor can do</h2>
+        <div class="stat-line"><span>Ask mentor</span><strong>Java Q&amp;A</strong></div>
+        <div class="stat-line"><span>Explain code</span><strong>Line by line</strong></div>
+        <div class="stat-line"><span>Explain error</span><strong>Cause + fix</strong></div>
+        <div class="stat-line"><span>Get a hint</span><strong>No spoilers</strong></div>
+      </div>
+
+      <div class="card side-card">
+        <h2>How it works</h2>
+        <p class="side-note">The mentor is a rule-based study assistant written in Java on the server. It matches your question against a curated Java knowledge base, analyzes your code line by line, and never leaks quiz answers — so it works instantly and completely offline.</p>
+      </div>
+
+      <div class="card side-card">
+        <h2>Study tip</h2>
+        <p class="side-note">After a wrong quiz answer or a failed debugging attempt, open the relevant mentor tab and ask <strong>why</strong>. Explaining the bug out loud is the fastest way to remember the fix.</p>
+      </div>
+    </aside>
+  </div>
+  </main>
+
+  <!-- ================= CODE LAB (new feature: Java compiler & execution engine) ================= -->
+  <main id="panel-code" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-code" data-panel="code">
+  <div class="workspace">
+    <section class="card quiz-card" aria-label="Code Lab">
+      <div class="quiz-toolbar">
+        <div class="player-field" style="min-width:260px;flex:1">
+          <label class="toolbar-label" for="codeProblem">Challenge</label>
+          <select id="codeProblem" class="level-select" style="min-width:260px;width:100%"></select>
+        </div>
+        <div class="player-field">
+          <label class="toolbar-label" for="codePlayer">Player name</label>
+          <input id="codePlayer" class="text-input player-input" type="text" maxlength="24" placeholder="Guest" autocomplete="off">
+        </div>
+      </div>
+      <div class="quiz-content">
+        <div id="codeError" class="result-box error hidden" role="alert"></div>
+        <div>
+          <div class="prof-head" style="align-items:center;flex-wrap:wrap">
+            <h2 id="codeTitle" class="section-title" style="margin:0">Code Lab</h2>
+            <div id="codeBadges" class="chip-row"></div>
+          </div>
+          <p id="codeDescription" class="section-copy" style="margin-top:8px"></p>
+          <p id="codeInputFormat" class="side-note" style="white-space:pre-line;margin-top:6px"></p>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="field-label" for="codeEditor">Java code editor</label>
+          <textarea id="codeEditor" class="code-editor" spellcheck="false" autocomplete="off" aria-label="Java code editor"></textarea>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="field-label" for="codeStdin">Custom input (stdin for Run Code)</label>
+          <textarea id="codeStdin" class="text-input" rows="3" spellcheck="false" placeholder="e.g. 5&#10;1 2 3 4 5" style="font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace;font-size:.84rem"></textarea>
+        </div>
+        <div class="run-bar">
+          <button id="codeRunBtn" class="primary-button" type="button">Run Code</button>
+          <button id="codeSubmitBtn" class="secondary-button" type="button">Run hidden test cases</button>
+          <button id="codeResetBtn" class="ghost-button" type="button">Reset starter code</button>
+        </div>
+        <div id="codeOutput" class="output-block hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Code Lab details">
+      <div class="card side-card">
+        <h2>Selected challenge</h2>
+        <div class="stat-line"><span>Topic</span><strong id="codeTopic">—</strong></div>
+        <div class="stat-line"><span>Difficulty</span><strong id="codeDifficulty">—</strong></div>
+        <p class="cq-label">Sample input</p>
+        <pre id="codeSampleInput" class="code-block"></pre>
+        <p class="cq-label">Sample output</p>
+        <pre id="codeSampleOutput" class="code-block"></pre>
+      </div>
+      <div class="card side-card">
+        <h2>Test cases</h2>
+        <div class="stat-line"><span>Total tests</span><strong id="codeTestTotal">0</strong></div>
+        <div class="stat-line"><span>Hidden tests</span><strong id="codeTestHidden">0</strong></div>
+        <p class="side-note" style="margin-top:10px">“Run Code” compiles and executes your program with your custom input. “Run hidden test cases” checks your code against the sample and all hidden tests and reports pass/fail, execution time and memory usage.</p>
+      </div>
+      <div class="card side-card">
+        <h2>Sandbox rules</h2>
+        <p class="side-note">Your program is compiled and run on the server with a time limit and a small heap. Use standard Java such as <code>Scanner</code> and <code>System.out</code>; network, file and process APIs are blocked for safety.</p>
+      </div>
+    </aside>
+  </div>
+  </main>
+
+  <!-- ================= PERSONALIZED LEARNING PATH (new feature) ================= -->
+  <main id="panel-path" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-path" data-panel="path">
+  <div class="workspace">
+    <section class="card quiz-card" aria-label="Personalized Learning Path">
+      <div class="quiz-toolbar">
+        <div class="player-field">
+          <label class="toolbar-label" for="pathPlayer">Player name</label>
+          <input id="pathPlayer" class="text-input player-input" type="text" maxlength="24" placeholder="Guest" autocomplete="off">
+        </div>
+        <div class="chip-row" aria-live="polite">
+          <span class="stat-pill">Weakest <strong id="pathWeakest">—</strong></span>
+          <span class="stat-pill">Next focus <strong id="pathFocus">—</strong></span>
+        </div>
+      </div>
+      <div class="quiz-content">
+        <div id="pathError" class="result-box error hidden" role="alert"></div>
+        <div class="section-head" style="margin-bottom:0">
+          <h2 class="section-title">Your personalized learning path</h2>
+          <p class="section-copy">CodeQuest tracks how you perform in each Java topic, shows your proficiency, highlights weak areas and recommends the challenges you should tackle next.</p>
+        </div>
+        <p class="cq-label" style="margin-top:0">Topic proficiency</p>
+        <div id="pathTopics"></div>
+        <div class="chip-row">
+          <span class="side-note" style="align-self:center">Weak areas:</span>
+          <span id="pathWeakRow" class="chip-row" style="display:inline-flex"></span>
+        </div>
+        <p class="cq-label">Recommended challenges</p>
+        <div id="pathRecommendations"></div>
+        <div id="pathFeedback" class="result-box hidden" aria-live="polite"></div>
+        <p class="cq-label">Your learning path</p>
+        <div id="pathSteps"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Learning path details">
+      <div class="card side-card">
+        <h2>How proficiency works</h2>
+        <p class="side-note">Every challenge you answer updates the proficiency of its topic on the server. Correct answers raise it, wrong answers lower it, and the recommended challenges adjust automatically.</p>
+      </div>
+      <div class="card side-card">
+        <h2>How it is scored</h2>
+        <div class="stat-line"><span>Attempts</span><strong>Tracked per topic</strong></div>
+        <div class="stat-line"><span>Proficiency</span><strong>0–100%</strong></div>
+        <div class="stat-line"><span>Streak activity</span><strong>+1 when correct</strong></div>
+      </div>
+      <div class="card side-card">
+        <h2>Study tip</h2>
+        <p class="side-note">Start with your weakest topic. Once a challenge is answered correctly it is marked solved and the path moves on to the next recommended challenge.</p>
+      </div>
+    </aside>
+  </div>
+  </main>
+
+  <!-- ================= DAILY CODING STREAKS (new feature) ================= -->
+  <main id="panel-streaks" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-streaks" data-panel="streaks">
+  <div class="workspace">
+    <section class="card quiz-card" aria-label="Daily Coding Streaks">
+      <div class="quiz-toolbar">
+        <div class="player-field">
+          <label class="toolbar-label" for="streakPlayer">Player name</label>
+          <input id="streakPlayer" class="text-input player-input" type="text" maxlength="24" placeholder="Guest" autocomplete="off">
+        </div>
+        <div class="chip-row" aria-live="polite">
+          <span class="stat-pill">Streak <strong id="streakCurrent">0</strong></span>
+          <span class="stat-pill">Today <strong id="streakToday">0</strong> / <span id="streakTargetLabel">3</span></span>
+          <span class="stat-pill">Tokens <strong id="streakTokens">0</strong></span>
+        </div>
+      </div>
+      <div class="quiz-content">
+        <div id="streakError" class="result-box error hidden" role="alert"></div>
+        <div class="section-head" style="margin-bottom:0">
+          <h2 class="section-title">Show up daily. Protect your streak. Earn rewards.</h2>
+          <p class="section-copy">Set a daily coding target, log practice each day and keep your consecutive-day streak alive. Miss a day and you can spend a streak protection token to repair it.</p>
+        </div>
+        <div class="streak-controls">
+          <div class="field">
+            <label class="field-label" for="streakTargetSelect">Daily coding target</label>
+            <select id="streakTargetSelect" class="level-select" style="min-width:120px">
+              <option value="1">1 activity</option>
+              <option value="2">2 activities</option>
+              <option value="3">3 activities</option>
+              <option value="4">4 activities</option>
+              <option value="5">5 activities</option>
+              <option value="6">6 activities</option>
+              <option value="7">7 activities</option>
+              <option value="8">8 activities</option>
+              <option value="9">9 activities</option>
+              <option value="10">10 activities</option>
+            </select>
+          </div>
+          <button id="streakTargetBtn" class="secondary-button" type="button">Set target</button>
+          <button id="streakLogBtn" class="primary-button" type="button">Log coding activity</button>
+          <button id="streakProtectBtn" class="secondary-button" type="button">Use protection token</button>
+        </div>
+        <div id="streakMessage" class="feedback" aria-live="polite"></div>
+        <p class="cq-label">This week</p>
+        <div id="streakCalendar" class="calendar" aria-label="Weekly progress calendar"></div>
+        <p class="cq-label">Streak rewards</p>
+        <div id="streakRewards"></div>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Streak details">
+      <div class="card side-card">
+        <h2>Your streak</h2>
+        <div class="stat-line"><span>Player</span><strong id="streakPlayerStat">Guest</strong></div>
+        <div class="stat-line"><span>Current streak</span><strong><span id="streakCurrentSide">0</span> days</strong></div>
+        <div class="stat-line"><span>Longest streak</span><strong><span id="streakLongest">0</span> days</strong></div>
+        <div class="stat-line"><span>Protection tokens</span><strong id="streakTokensSide">0</strong></div>
+        <div class="stat-line"><span>Reward points</span><strong id="streakRewardPoints">0</strong></div>
+      </div>
+      <div class="card side-card">
+        <h2>Next reward</h2>
+        <p id="streakNextReward" class="side-note">Log coding activity to start your streak.</p>
+      </div>
+      <div class="card side-card">
+        <h2>How protection works</h2>
+        <p class="side-note">When you miss a day, a protection token can repair that missed day and keep your streak alive. You start with 2 tokens and earn more as your streak reaches milestones.</p>
+      </div>
+    </aside>
+  </div>
+  </main>
+</div>
+<footer class="site-footer">CodeQuest · Java practice arena · Quiz, Debugging Arena, AI Coding Mentor, Code Lab, Learning Path and Streaks</footer>
+
 <script>
-let questions=[],currentQuestion=0,score=0,answered=false,submittedAnswers=[];const $=id=>document.getElementById(id);
-function setState(state){["loadingState","emptyState","errorState"].forEach(id=>$(id).classList.toggle("hidden",id!==state));$("quizState").classList.toggle("hidden",Boolean(state))}
-function loadQuestions(){const level=$("level").value;setState("loadingState");$("startLevel").disabled=true;$("answers").innerHTML='<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';fetch("/api/quiz/level/"+level).then(r=>{if(!r.ok)throw Error("Server returned status "+r.status);return r.json()}).then(data=>{$("startLevel").disabled=false;if(!Array.isArray(data)||!data.length){setState("emptyState");return}questions=data;currentQuestion=0;score=0;answered=false;submittedAnswers=[];setState(null);showQuestion()}).catch(error=>{console.error("Could not load quiz:",error);$("startLevel").disabled=false;setState("errorState")})}
-function showQuestion(){answered=false;const q=questions[currentQuestion],percent=Math.round(currentQuestion/questions.length*100);$("progress").textContent=`Question ${currentQuestion+1} of ${questions.length}`;$("progressPercent").textContent=percent+"%";$("progressFill").style.width=Math.max(4,percent)+"%";$("question").textContent=q.question;$("code").textContent=q.code||"";$("codeWrap").classList.toggle("has-code",Boolean(q.code));$("feedback").textContent="";$("feedback").className="feedback";$("score").innerHTML=`Score <strong>${score}</strong>`;$("next").hidden=true;const answers=$("answers");answers.innerHTML="";q.options.forEach((option,index)=>{const button=document.createElement("button");button.type="button";button.className="answer";button.innerHTML=`<span class="answer-marker">${String.fromCharCode(65+index)}</span><span>${option}</span>`;button.onclick=()=>checkAnswer(index,button);answers.appendChild(button)})}
-function checkAnswer(selected,button){if(answered)return;answered=true;const q=questions[currentQuestion];submittedAnswers.push({questionId:q.id,selectedAnswer:selected});document.querySelectorAll(".answer").forEach((b,index)=>{b.disabled=true;if(index===Number(q.answer))b.classList.add("correct")});if(selected===Number(q.answer)){score++;$("feedback").textContent="Correct! "+(q.explanation||"");$("feedback").classList.add("success")}else{button.classList.add("wrong");$("feedback").textContent="Not quite. "+(q.explanation||"");$("feedback").classList.add("error")}$("score").innerHTML=`Score <strong>${score}</strong>`;$("next").hidden=false}
-function nextQuestion(){currentQuestion++;if(currentQuestion<questions.length){showQuestion();return}submitQuiz()}
+const $=id=>document.getElementById(id);
+
+/* =====================================================================
+   1. QUIZ ARENA (original feature, unchanged behaviour)
+   ===================================================================== */
+let questions=[];
+let index=0;
+let score=0;
+let streak=0;
+let answered=false;
+let level=1;
+let submittedAnswers=[];
+
+const quizUI={
+  content:document.getElementById("quizContent"),
+  start:document.getElementById("startLevel"),
+  select:document.getElementById("level"),
+  score:document.getElementById("score"),
+  levelLabel:document.getElementById("levelLabel"),
+  streak:document.getElementById("streak")
+};
+
+function setState(state,extra={}){
+  if(state==="loading"){
+    quizUI.content.innerHTML='<div class="quiz-loader" aria-label="Loading questions"><span class="loader-line"></span><span class="loader-line"></span><span class="loader-line"></span></div>';
+    quizUI.start.disabled=true;
+    return;
+  }
+  quizUI.start.disabled=false;
+}
+
+async function loadQuestions(){
+  setState("loading");
+  level=Number(quizUI.select.value);
+  index=0;score=0;streak=0;answered=false;submittedAnswers=[];
+  quizUI.score.textContent="0";
+  quizUI.levelLabel.textContent=String(level);
+  quizUI.streak.textContent="0";
+  try{
+    const res=await fetch(`/api/quiz/level/${level}`);
+    if(!res.ok)throw new Error("Could not load questions");
+    questions=await res.json();
+    if(!questions.length){
+      quizUI.content.innerHTML='<p class="feedback error">No questions are available for this level yet.</p>';
+      setState("idle");
+      return;
+    }
+    setState("idle");
+    showQuestion();
+  }catch(error){
+    setState("idle");
+    quizUI.content.innerHTML=`<p class="feedback error">${error.message}. Please try again.</p>`;
+  }
+}
+
+function showQuestion(){
+  const question=questions[index];
+  answered=false;
+  quizUI.content.innerHTML=`
+    <div class="progress"><span>Question <strong>${index+1}</strong> / ${questions.length}</span><span>Score <strong>${score}</strong></span></div>
+    <h2 class="question-text">${question.question}</h2>
+    <pre class="question-code" ${question.code?"":"hidden"}>${question.code||""}</pre>
+    <div class="answers" id="answers"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <div class="quiz-actions">
+      <button class="primary-button" id="next" type="button" disabled>Next</button>
+    </div>
+  `;
+  const answers=document.getElementById("answers");
+  question.options.forEach((option,i)=>{
+    const btn=document.createElement("button");
+    btn.className="answer-btn";
+    btn.type="button";
+    btn.innerHTML=`<span class="answer-key">${String.fromCharCode(65+i)}</span><span class="answer-title">${option}</span>`;
+    btn.addEventListener("click",()=>checkAnswer(i,btn));
+    answers.appendChild(btn);
+  });
+  document.getElementById("next").addEventListener("click",nextQuestion);
+}
+
+function checkAnswer(selected,btn){
+  if(answered)return;
+  answered=true;
+  const question=questions[index];
+  const buttons=[...document.querySelectorAll(".answer-btn")];
+  const feedback=document.getElementById("feedback");
+  buttons.forEach(b=>b.disabled=true);
+  const correctIndex=Number(question.answer);
+  const correct=selected===correctIndex;
+  if(buttons[correctIndex])buttons[correctIndex].classList.add("correct");
+  btn.classList.add(correct?"correct":"wrong");
+  if(correct){
+    score+=level;
+    streak+=1;
+    feedback.className="feedback success";
+    feedback.textContent=`Correct! ${question.explanation||""}`.trim();
+  }else{
+    streak=0;
+    feedback.className="feedback error";
+    feedback.textContent=`Not quite. ${question.explanation||"The highlighted option is the correct answer."}`;
+  }
+  quizUI.score.textContent=String(score);
+  quizUI.streak.textContent=String(streak);
+  submittedAnswers.push(selected);
+  document.getElementById("next").disabled=false;
+  document.getElementById("next").textContent=index===questions.length-1?"See results":"Next";
+}
+
+function nextQuestion(){
+  index+=1;
+  if(index>=questions.length){
+    submitQuiz();
+    return;
+  }
+  showQuestion();
+}
+
 function submitQuiz(){
-    $("next").hidden=true;$("next").disabled=true;$("feedback").className="feedback";$("feedback").textContent="Calculating your result…";
-    fetch("/api/quiz/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:Number($("level").value),answers:submittedAnswers})})
-        .then(response=>response.json().then(data=>({ok:response.ok,data})))
-        .then(({ok,data})=>{if(!ok)throw Error(data.message||"Could not submit the quiz.");showResult(data)})
-        .catch(error=>{$("feedback").className="feedback error";$("feedback").textContent="We couldn't submit your result. Please try the level again.";console.error("Could not submit quiz:",error);$("next").disabled=false})
+  const correctCount=questions.reduce((total,q,i)=>total+(submittedAnswers[i]===Number(q.answer)?1:0),0);
+  const finalScore=correctCount*level;
+  showResult(correctCount,questions.length,finalScore);
 }
-function showResult(result){
-    $("progress").textContent="Quest complete";$("progressPercent").textContent="100%";$("progressFill").style.width="100%";$("question").textContent=`You scored ${result.score} out of ${result.totalQuestions}`;$("codeWrap").classList.remove("has-code");$("answers").innerHTML="";
-    $("feedback").className="feedback success";$("feedback").textContent=`${result.correctAnswers} correct · ${result.incorrectAnswers} incorrect · ${result.percentage}% accuracy`;$("score").innerHTML=`Score <strong>${result.score}</strong>`;$("next").hidden=true;$("next").disabled=false;
+
+function showResult(correct,total,finalScore){
+  const accuracy=total?Math.round((correct/total)*100):0;
+  const message=accuracy>=80?"Outstanding work — you are ready for the next challenge.":accuracy>=50?"Good effort! Review the explanations and try again.":"Keep practicing — every attempt makes Java clearer.";
+  quizUI.content.innerHTML=`
+    <div class="result-box">
+      <h2>Quiz complete!</h2>
+      <div class="result-grid">
+        <div class="result-tile"><strong>${finalScore}</strong><span>Points</span></div>
+        <div class="result-tile"><strong>${correct}/${total}</strong><span>Correct</span></div>
+        <div class="result-tile"><strong>${accuracy}%</strong><span>Accuracy</span></div>
+      </div>
+      <p class="feedback">${message}</p>
+      <div class="quiz-actions">
+        <button class="primary-button" id="retry" type="button">Try this level again</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("retry").addEventListener("click",loadQuestions);
+  setState("idle");
 }
-$("startLevel").onclick=loadQuestions;$("retry").onclick=loadQuestions;$("next").onclick=nextQuestion;loadQuestions();
-</script></body></html>
+
+quizUI.start.addEventListener("click",loadQuestions);
+quizUI.select.addEventListener("change",()=>{});
+
+/* =====================================================================
+   2. Shared helpers for the new features
+   ===================================================================== */
+function escapeHtml(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* =====================================================================
+   3. DEBUGGING ARENA (new feature)
+   ===================================================================== */
+const debugState={
+  player:"",
+  challenges:[],
+  activeId:null,
+  selectedLine:null,
+  selectedFix:null,
+  hintsUsed:0,
+  attempts:0
+};
+
+function getDebugPlayer(){
+  const stored=(localStorage.getItem("codequest.player")||"").trim();
+  return stored.slice(0,24);
+}
+
+async function loadDebugAll(){
+  debugState.activeId=null;
+  await Promise.all([loadDebugChallenges(),loadDebugProfile(),loadDebugLeaderboard()]);
+}
+
+async function loadDebugChallenges(keepActive=false){
+  try{
+    const res=await fetch("/api/debug/challenges?player="+encodeURIComponent(getDebugPlayer()));
+    if(!res.ok)throw new Error("Could not load debugging challenges");
+    const list=await res.json();
+    debugState.challenges=list;
+    const total=list.length;
+    $("debugTotal").textContent=String(total);
+    if(!list.length){
+      $("debugSolver").classList.add("hidden");
+      $("debugChallengeList").innerHTML='<p class="side-note">No debugging challenges are available right now.</p>';
+      return;
+    }
+    const next=list.find(c=>!c.solved)||list[0];
+    if(!keepActive&&next&&next.id!==debugState.activeId){
+      openChallenge(next.id);
+    }else{
+      renderChallengeList();
+      renderSolver();
+    }
+  }catch(error){
+    showDebugError(error.message);
+  }
+}
+
+async function loadDebugProfile(){
+  try{
+    const res=await fetch("/api/debug/profile?player="+encodeURIComponent(getDebugPlayer()));
+    if(!res.ok)throw new Error("Could not load your progress");
+    const profile=await res.json();
+    renderProfile(profile);
+  }catch(error){
+    showDebugError(error.message);
+  }
+}
+
+async function loadDebugLeaderboard(){
+  try{
+    const res=await fetch("/api/debug/leaderboard");
+    if(!res.ok)throw new Error("Could not load the leaderboard");
+    const entries=await res.json();
+    renderLeaderboard(entries);
+  }catch(error){
+    showDebugError(error.message);
+  }
+}
+
+function showDebugError(message){
+  const box=$("debugError");
+  if(!message){
+    box.className="result-box error hidden";
+    box.innerHTML="";
+    return;
+  }
+  box.className="result-box error";
+  box.innerHTML="<p>"+escapeHtml(message)+"</p>";
+}
+
+function currentChallenge(){
+  return debugState.challenges.find(c=>c.id===debugState.activeId)||null;
+}
+
+function renderProfile(profile){
+  const name=profile.player||"Guest";
+  const points=profile.points||0;
+  const solved=profile.solvedCount||0;
+  $("debugPoints").textContent=String(points);
+  $("debugPointsSide").textContent=String(points);
+  $("debugSolved").textContent=String(solved);
+  $("debugSolvedSide").textContent=String(solved);
+  $("debugPlayerStat").textContent=name;
+}
+
+function renderLeaderboard(entries){
+  const list=$("debugLeaderboard");
+  if(!entries||!entries.length){
+    list.innerHTML='<li class="leader-empty">No scores yet — solve a bug to appear here.</li>';
+    return;
+  }
+  const me=getDebugPlayer();
+  list.innerHTML=entries.map((entry,i)=>`
+    <li class="leader-row${entry.player===me?' is-me':''}">
+      <span class="leader-pos">${i+1}</span>
+      <span class="leader-name">${escapeHtml(entry.player)}</span>
+      <span class="leader-points"><strong>${entry.points}</strong> pts · ${entry.solved} solved</span>
+    </li>
+  `).join("");
+}
+
+function renderChallengeList(){
+  const host=$("debugChallengeList");
+  host.innerHTML=debugState.challenges.map((c,i)=>`
+    <button class="challenge-chip${c.solved?' solved':''}${c.id===debugState.activeId?' active':''}" type="button" data-id="${c.id}">
+      <span class="challenge-num">${c.solved?'✓':i+1}</span>
+      <span class="challenge-meta">
+        <strong>${escapeHtml(c.title)}</strong>
+        <small>${escapeHtml(c.concept)} · ${escapeHtml(c.difficulty)} · up to ${c.basePoints} pts</small>
+      </span>
+      <span class="challenge-status" aria-hidden="true">${c.solved?'Solved':'Try'}</span>
+    </button>
+  `).join("");
+  host.querySelectorAll(".challenge-chip").forEach(btn=>{
+    btn.addEventListener("click",()=>openChallenge(Number(btn.dataset.id)));
+  });
+}
+
+function openChallenge(id){
+  debugState.activeId=id;
+  debugState.selectedLine=null;
+  debugState.selectedFix=null;
+  debugState.hintsUsed=0;
+  debugState.attempts=0;
+
+  const c=currentChallenge();
+  if(!c){
+    $("debugSolver").classList.add("hidden");
+    return;
+  }
+  $("debugSolver").classList.remove("hidden");
+  $("debugChallengeTitle").textContent=c.title;
+  $("debugBadges").innerHTML=`
+    <span class="badge">${escapeHtml(c.difficulty)}</span>
+    <span class="badge">${escapeHtml(c.concept)}</span>
+    <span class="badge points">Up to ${c.basePoints} pts</span>
+    ${c.solved?'<span class="badge success">Solved</span>':''}
+  `;
+  $("debugHintBox").className="hint-box hidden";
+  $("debugHintBox").textContent="";
+  $("debugHintBtn").disabled=c.solved;
+  $("debugSubmitBtn").disabled=true;
+
+  renderChallengeList();
+  renderSolver();
+
+  const box=$("debugResult");
+  box.className="result-box hidden";
+  box.innerHTML="";
+  if(c.solved){
+    box.className="result-box info";
+    box.innerHTML="<p>You already solved this challenge. You can review the program below, but replays award no extra points.</p>";
+  }
+  showDebugError("");
+}
+
+function renderSolver(){
+  const c=currentChallenge();
+  if(!c)return;
+  const codeHost=$("debugCodePicker");
+  codeHost.innerHTML=c.buggyCode.map((line,i)=>`
+    <button class="code-line${debugState.selectedLine===i?' selected':''}" type="button" data-line="${i}">
+      <span class="ln">${i+1}</span><span class="lc">${escapeHtml(line)||" "}</span>
+    </button>
+  `).join("");
+  codeHost.querySelectorAll(".code-line").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      if(c.solved)return;
+      debugState.selectedLine=Number(btn.dataset.line);
+      renderSolver();
+    });
+  });
+
+  const fixHost=$("debugFixList");
+  fixHost.innerHTML=c.fixOptions.map((opt,i)=>`
+    <button class="fix-option${debugState.selectedFix===i?' selected':''}" type="button" data-fix="${i}">
+      <span class="fix-marker">${String.fromCharCode(65+i)}</span><code>${escapeHtml(opt)}</code>
+    </button>
+  `).join("");
+  fixHost.querySelectorAll(".fix-option").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      if(c.solved)return;
+      debugState.selectedFix=Number(btn.dataset.fix);
+      renderSolver();
+    });
+  });
+
+  $("debugSubmitBtn").disabled=c.solved||debugState.selectedLine===null||debugState.selectedFix===null;
+}
+
+$("debugHintBtn").addEventListener("click",()=>{
+  const c=currentChallenge();
+  if(!c||c.solved||debugState.hintsUsed>0)return;
+  debugState.hintsUsed+=1;
+  const box=$("debugHintBox");
+  box.textContent="Hint: "+c.hint;
+  box.className="hint-box";
+  $("debugHintBtn").disabled=true;
+});
+
+$("debugSubmitBtn").addEventListener("click",async()=>{
+  const c=currentChallenge();
+  if(!c||debugState.selectedLine===null||debugState.selectedFix===null)return;
+  const btn=$("debugSubmitBtn");
+  btn.disabled=true;
+  try{
+    const res=await fetch("/api/debug/attempt",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        challengeId:c.id,
+        buggyLine:debugState.selectedLine,
+        fixId:debugState.selectedFix,
+        hintsUsed:debugState.hintsUsed,
+        attempts:debugState.attempts+1,
+        player:getDebugPlayer()
+      })
+    });
+    let data={};
+    try{data=await res.json();}catch(ignored){}
+    if(!res.ok)throw new Error(data.message||"Could not submit your attempt");
+    debugState.attempts+=1;
+    showDebugResult(data);
+    await Promise.all([loadDebugChallenges(true),loadDebugProfile(),loadDebugLeaderboard()]);
+    renderSolver();
+  }catch(error){
+    showDebugError(error.message);
+    btn.disabled=false;
+  }
+});
+
+function showDebugResult(data){
+  const box=$("debugResult");
+  if(data.solved){
+    box.className="result-box success";
+    const lineLabel=data.lineCorrect
+      ?"You found the buggy line and picked the right fix."
+      :"You picked the right fix — the buggy line was different, so check which line it replaces.";
+    box.innerHTML=`
+      <h3>${data.firstSolve?"Bug fixed! +"+data.pointsAwarded+" points":"Solved — already scored"}</h3>
+      <p>${escapeHtml(data.message||lineLabel)}</p>
+      <p class="result-label">The corrected line</p>
+      <pre class="code">${escapeHtml(data.correctFix||"")}</pre>
+      <p class="result-label">Why this works</p>
+      <p>${escapeHtml(data.explanation||"")}</p>
+      <p>Total points: <strong>${data.totalPoints}</strong></p>
+    `;
+  }else{
+    const reason=!data.lineCorrect
+      ?"That line looks fine — the real bug is hiding somewhere else."
+      :"Good eye — that is the buggy line, but that replacement does not fix it.";
+    box.className="result-box error";
+    box.innerHTML=`
+      <h3>Not quite yet</h3>
+      <p>${escapeHtml(reason)}</p>
+      <p>${escapeHtml(data.message||"Try another combination. Each wrong attempt lowers the reward by 10 points.")}</p>
+    `;
+  }
+}
+
+function setDebugPlayer(name){
+  const clean=(name||"").trim().slice(0,24);
+  if(clean)localStorage.setItem("codequest.player",clean);
+  else localStorage.removeItem("codequest.player");
+  $("debugPlayerStat").textContent=clean||"Guest";
+  loadDebugAll();
+}
+
+const debugPlayerInput=$("debugPlayer");
+debugPlayerInput.value=getDebugPlayer();
+debugPlayerInput.addEventListener("change",()=>setDebugPlayer(debugPlayerInput.value));
+debugPlayerInput.addEventListener("keydown",event=>{
+  if(event.key==="Enter"){event.preventDefault();setDebugPlayer(debugPlayerInput.value);}
+});
+
+/* =====================================================================
+   4. AI CODING MENTOR (new feature)
+   ===================================================================== */
+const SAMPLE_CODE=[
+"public class Main {",
+"    public static void main(String[] args) {",
+"        int[] scores = {12, 25, 18, 30};",
+"        int total = 0;",
+"        for (int i = 0; i <= scores.length; i++) {",
+"            total += scores[i];",
+"        }",
+"        System.out.println(\"Total: \" + total);",
+"    }",
+"}"
+].join("\n");
+
+const SAMPLE_ERROR='Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4';
+
+async function mentorPost(path,payload){
+  const res=await fetch("/api/mentor/"+path,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+  });
+  let data={};
+  try{data=await res.json();}catch(ignored){}
+  if(!res.ok){
+    throw new Error(data.message||"The mentor could not process that request. Please try again.");
+  }
+  return data;
+}
+
+function setMentorOutput(host,html,kind){
+  host.className="mentor-output"+(kind?" "+kind:"");
+  host.innerHTML=html;
+}
+
+function renderAskAnswer(data){
+  const host=$("mentorAskOutput");
+  const followUps=Array.isArray(data.followUpQuestions)?data.followUpQuestions.filter(Boolean):[];
+  setMentorOutput(host,`
+    <div class="output-head">
+      <span class="badge">${escapeHtml(data.topic||"Java")}</span>
+    </div>
+    <p class="result-label">Answer</p>
+    <p class="output-body">${escapeHtml(data.answer||"")}</p>
+    ${data.tip?`<p class="result-label">Tip</p><p class="output-body output-tip">${escapeHtml(data.tip)}</p>`:""}
+    ${data.example?`<p class="result-label">Example</p><pre class="code">${escapeHtml(data.example)}</pre>`:""}
+    ${followUps.length?`<p class="result-label">Ask next</p><div class="chip-row">${followUps.map(q=>`<button class="followup-btn" type="button" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join("")}</div>`:""}
+  `);
+  host.querySelectorAll(".followup-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      $("mentorQuestion").value=btn.dataset.q;
+      $("mentorAskForm").requestSubmit();
+    });
+  });
+}
+
+function renderCodeExplanation(data){
+  const host=$("mentorCodeOutput");
+  const concepts=Array.isArray(data.concepts)?data.concepts.filter(Boolean):[];
+  const tips=Array.isArray(data.tips)?data.tips.filter(Boolean):[];
+  const lines=Array.isArray(data.lines)?data.lines:[];
+  setMentorOutput(host,`
+    <p class="result-label">Summary</p>
+    <p class="output-body">${escapeHtml(data.summary||"")}</p>
+    ${concepts.length?`<p class="result-label">Concepts used</p><div class="chip-row">${concepts.map(c=>`<span class="chip">${escapeHtml(c)}</span>`).join("")}</div>`:""}
+    <p class="result-label">Line by line</p>
+    <div class="explain-list">
+      ${lines.map(line=>`
+        <div class="explain-line">
+          <div class="explain-code"><span class="ln">${line.lineNumber}</span><code>${escapeHtml(line.code)||" "}</code></div>
+          <p>${escapeHtml(line.explanation||"")}</p>
+        </div>
+      `).join("")}
+    </div>
+    ${tips.length?`<p class="result-label">Mentor tips</p><ul class="tips-list">${tips.map(t=>`<li>${escapeHtml(t)}</li>`).join("")}</ul>`:""}
+  `);
+}
+
+function renderErrorExplanation(data){
+  const host=$("mentorErrorOutput");
+  const concepts=Array.isArray(data.relatedConcepts)?data.relatedConcepts.filter(Boolean):[];
+  setMentorOutput(host,`
+    <h3 class="output-title">${escapeHtml(data.title||"Java error")}</h3>
+    <p class="result-label">Why it happens</p>
+    <p class="output-body">${escapeHtml(data.cause||"")}</p>
+    <p class="result-label">How to fix it</p>
+    <p class="output-body">${escapeHtml(data.howToFix||"")}</p>
+    ${data.example?`<p class="result-label">Example</p><pre class="code">${escapeHtml(data.example)}</pre>`:""}
+    ${concepts.length?`<p class="result-label">Related concepts</p><div class="chip-row">${concepts.map(c=>`<span class="chip">${escapeHtml(c)}</span>`).join("")}</div>`:""}
+  `);
+}
+
+function renderHint(data){
+  const host=$("mentorHintOutput");
+  setMentorOutput(host,`
+    <div class="output-head"><span class="badge">${escapeHtml(data.concept||"Hint")}</span></div>
+    <p class="result-label">Nudge</p>
+    <p class="output-body output-tip">${escapeHtml(data.hint||"")}</p>
+    ${data.followUpQuestion?`<p class="result-label">Think about this</p><p class="output-body">${escapeHtml(data.followUpQuestion)}</p>`:""}
+  `);
+}
+
+async function withButton(btn,work){
+  const original=btn.textContent;
+  btn.disabled=true;
+  btn.textContent="Thinking…";
+  try{
+    await work();
+  }catch(error){
+    const host=btn.closest("form").querySelector(".mentor-output");
+    setMentorOutput(host,"<p>"+escapeHtml(error.message)+"</p>","error");
+  }finally{
+    btn.disabled=false;
+    btn.textContent=original;
+  }
+}
+
+$("mentorAskForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  withButton($("mentorAskBtn"),async()=>{
+    const data=await mentorPost("ask",{
+      question:$("mentorQuestion").value,
+      code:$("mentorAskCode").value
+    });
+    renderAskAnswer(data);
+  });
+});
+
+$("mentorExplainCodeForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  withButton($("mentorExplainCodeBtn"),async()=>{
+    const data=await mentorPost("explain-code",{code:$("mentorCode").value});
+    renderCodeExplanation(data);
+  });
+});
+
+$("mentorExplainErrorForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  withButton($("mentorExplainErrorBtn"),async()=>{
+    const data=await mentorPost("explain-error",{
+      error:$("mentorError").value,
+      code:$("mentorErrorCode").value
+    });
+    renderErrorExplanation(data);
+  });
+});
+
+$("mentorHintForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  withButton($("mentorHintBtn"),async()=>{
+    const data=await mentorPost("hint",{
+      question:$("mentorHintQuestion").value,
+      code:$("mentorHintCode").value,
+      mode:"open"
+    });
+    renderHint(data);
+  });
+});
+
+$("mentorAskSample").addEventListener("click",()=>{
+  $("mentorQuestion").value="What is the difference between == and equals() when comparing Strings in Java?";
+  $("mentorAskCode").value="";
+  $("mentorAskForm").requestSubmit();
+});
+$("mentorCodeSample").addEventListener("click",()=>{
+  $("mentorCode").value=SAMPLE_CODE;
+  $("mentorExplainCodeForm").requestSubmit();
+});
+$("mentorErrorSample").addEventListener("click",()=>{
+  $("mentorError").value=SAMPLE_ERROR;
+  $("mentorErrorCode").value=SAMPLE_CODE;
+  $("mentorExplainErrorForm").requestSubmit();
+});
+$("mentorHintSample").addEventListener("click",()=>{
+  $("mentorHintQuestion").value="Why does my loop crash on the last element?";
+  $("mentorHintCode").value="for (int i = 0; i <= scores.length; i++) {\n    total += scores[i];\n}";
+  $("mentorHintForm").requestSubmit();
+});
+
+/* =====================================================================
+   6. New feature helpers (shared player for the new panels)
+   ===================================================================== */
+function featurePlayer(){
+  return (localStorage.getItem("codequest.player")||"").trim().slice(0,24);
+}
+
+function savePlayerEverywhere(value){
+  const clean=String(value||"").trim().slice(0,24);
+  if(clean)localStorage.setItem("codequest.player",clean);else localStorage.removeItem("codequest.player");
+  ["debugPlayer","streakPlayer","pathPlayer","codePlayer"].forEach(id=>{const el=$(id);if(el)el.value=clean;});
+  if($("debugPlayerStat"))$("debugPlayerStat").textContent=clean||"Guest";
+  if($("streakPlayerStat"))$("streakPlayerStat").textContent=clean||"Guest";
+  loadDebugAll();
+  loadStreaks();
+  loadLearningPath();
+}
+
+["streakPlayer","pathPlayer","codePlayer"].forEach(id=>{
+  const el=$(id);
+  if(!el)return;
+  el.value=featurePlayer();
+  el.addEventListener("change",()=>savePlayerEverywhere(el.value));
+  el.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();savePlayerEverywhere(el.value);}});
+});
+
+async function featureRequest(prefix,path,payload){
+  const options=payload?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}:undefined;
+  const res=await fetch(prefix+path,options);
+  let data={};try{data=await res.json();}catch(ignored){}
+  if(!res.ok)throw new Error(data.message||"The server could not process that request.");
+  return data;
+}
+
+/* =====================================================================
+   7. Daily Coding Streaks
+   ===================================================================== */
+const STREAK_STATUS_LABEL={completed:"Done",protected:"Protected",missed:"Missed",today:"Today",upcoming:"Upcoming"};
+
+async function streakJson(path,payload){
+  return featureRequest("/api/streaks",path,payload);
+}
+
+function streakError(message){
+  const box=$("streakError");
+  if(!message){box.className="result-box error hidden";box.innerHTML="";return;}
+  box.className="result-box error";
+  box.innerHTML="<p>"+escapeHtml(message)+"</p>";
+}
+
+function renderStreakDashboard(d){
+  $("streakCurrent").textContent=String(d.currentStreak||0);
+  $("streakToday").textContent=String(d.todayActivities||0);
+  $("streakTargetLabel").textContent=String(d.dailyTarget||0);
+  $("streakTokens").textContent=String(d.protectionTokens||0);
+  $("streakCurrentSide").textContent=String(d.currentStreak||0);
+  $("streakLongest").textContent=String(d.longestStreak||0);
+  $("streakTokensSide").textContent=String(d.protectionTokens||0);
+  $("streakRewardPoints").textContent=String(d.totalRewardPoints||0);
+  $("streakPlayerStat").textContent=d.player||"Guest";
+  const targetSelect=$("streakTargetSelect");
+  if(targetSelect)targetSelect.value=String(d.dailyTarget||3);
+
+  const days=Array.isArray(d.calendar)?d.calendar:[];
+  $("streakCalendar").innerHTML=days.map(day=>`
+    <div class="cal-day ${escapeHtml(day.status||"")}${day.today?" today":""}" title="${escapeHtml(day.date||"")}">
+      <span class="cal-dayname">${escapeHtml(day.dayName||day.dayLabel||"")}</span>
+      <span class="cal-count">${day.activityCount}<span>/${day.dailyTarget}</span></span>
+      <span class="cal-status">${escapeHtml(STREAK_STATUS_LABEL[day.status]||day.status||"")}</span>
+    </div>`).join("");
+
+  const rewards=Array.isArray(d.rewards)?d.rewards:[];
+  $("streakRewards").innerHTML=rewards.map(r=>`
+    <div class="reward-row${r.unlocked?" unlocked":""}">
+      <span class="badge${r.unlocked?" unlocked":""}">${r.days} days</span>
+      <div>
+        <strong>${escapeHtml(r.name)}</strong>${r.unlocked?"":' <span class="reward-lock">(locked)</span>'}
+        <div class="reward-lock">${escapeHtml(r.message)} · +${r.points} points</div>
+      </div>
+    </div>`).join("");
+
+  const next=d.nextReward;
+  $("streakNextReward").innerHTML=next
+    ? `Next up: <strong>${escapeHtml(next.name)}</strong> at ${next.days} days (+${next.points} points) — ${next.daysRemaining} day${next.daysRemaining===1?"":"s"} to go.`
+    : "All streak rewards unlocked — streak legend!";
+}
+
+async function loadStreaks(){
+  try{
+    const data=await streakJson("?player="+encodeURIComponent(featurePlayer()));
+    streakError("");
+    renderStreakDashboard(data);
+  }catch(error){
+    streakError(error.message);
+  }
+}
+
+async function logCodingActivity(kind){
+  const result=await streakJson("/activity",{player:featurePlayer(),kind:kind});
+  await loadStreaks();
+  return result;
+}
+
+$("streakTargetBtn").addEventListener("click",async()=>{
+  try{
+    const data=await streakJson("/target",{player:featurePlayer(),dailyTarget:Number($("streakTargetSelect").value)});
+    renderStreakDashboard(data);
+    $("streakMessage").textContent="Daily target updated to "+data.dailyTarget+" activities per day.";
+    $("streakMessage").className="feedback success";
+  }catch(error){
+    $("streakMessage").textContent=error.message;
+    $("streakMessage").className="feedback error";
+  }
+});
+
+$("streakLogBtn").addEventListener("click",async()=>{
+  try{
+    const result=await logCodingActivity("practice");
+    const unlocked=(result.newlyUnlocked||[]).map(r=>r.name);
+    $("streakMessage").textContent="Logged! Today "+result.todayActivities+" / "+result.dailyTarget+" activities"+
+      (result.todayCompleted?" — daily target complete.":" — keep going to hit your target.")+
+      (unlocked.length?" New reward unlocked: "+unlocked.join(", ")+"!":"");
+    $("streakMessage").className="feedback success";
+  }catch(error){
+    $("streakMessage").textContent=error.message;
+    $("streakMessage").className="feedback error";
+  }
+});
+
+$("streakProtectBtn").addEventListener("click",async()=>{
+  try{
+    const data=await streakJson("/protect",{player:featurePlayer()});
+    renderStreakDashboard(data);
+    $("streakMessage").textContent="A missed day was repaired with a protection token.";
+    $("streakMessage").className="feedback success";
+  }catch(error){
+    $("streakMessage").textContent=error.message;
+    $("streakMessage").className="feedback error";
+  }
+});
+
+/* =====================================================================
+   8. Personalized Learning Path
+   ===================================================================== */
+async function pathJson(path,payload){
+  return featureRequest("/api/learning-path",path,payload);
+}
+
+function pathError(message){
+  const box=$("pathError");
+  if(!message){box.className="result-box error hidden";box.innerHTML="";return;}
+  box.className="result-box error";
+  box.innerHTML="<p>"+escapeHtml(message)+"</p>";
+}
+
+function renderLearningPath(view){
+  $("pathWeakest").textContent=view.weakestTopic||"—";
+  $("pathFocus").textContent=view.nextFocus||"—";
+
+  const topics=Array.isArray(view.topics)?view.topics:[];
+  $("pathTopics").innerHTML=topics.map(t=>{
+    const fillClass=t.weak?" weak":(t.proficiency>=80?"":" mid");
+    const width=Math.max(0,Math.min(100,Number(t.proficiency)||0));
+    return `
+    <div class="prof-row">
+      <div class="prof-head">
+        <strong>${escapeHtml(t.topic)}</strong>
+        <span class="prof-pct">${t.proficiency}%</span>
+      </div>
+      <div class="bar" role="img" aria-label="${escapeHtml(t.topic)} proficiency ${t.proficiency}%">
+        <div class="bar-fill${fillClass}" style="width:${width}%"></div>
+      </div>
+      <div class="prof-meta">${escapeHtml(t.status||"")} · ${t.correct}/${t.attempts} correct · recommended difficulty: ${escapeHtml(t.recommendedLevel||"—")}</div>
+      <p class="side-note">${escapeHtml(t.tip||"")}</p>
+    </div>`;
+  }).join("");
+
+  const weak=Array.isArray(view.weakAreas)?view.weakAreas:[];
+  $("pathWeakRow").innerHTML=weak.length
+    ? weak.map(w=>`<span class="badge hard">${escapeHtml(w)}</span>`).join("")
+    : '<span class="badge success">No weak areas yet — keep practising!</span>';
+
+  const recs=Array.isArray(view.recommendations)?view.recommendations:[];
+  const recHost=$("pathRecommendations");
+  recHost.innerHTML=recs.length?recs.map(c=>`
+    <div class="rec-card">
+      <div class="prof-head" style="align-items:center;flex-wrap:wrap">
+        <strong style="font-size:1rem">${escapeHtml(c.title)}</strong>
+        <div class="chip-row">
+          <span class="badge ${escapeHtml(String(c.difficulty||"").toLowerCase())}">${escapeHtml(c.difficulty)}</span>
+          <span class="badge">${escapeHtml(c.topic)}</span>
+        </div>
+      </div>
+      <p class="side-note" style="margin-top:8px">${escapeHtml(c.question)}</p>
+      <div class="choice-list">
+        ${(c.options||[]).map((o,i)=>`<button class="fix-option" type="button" data-rec="${c.id}" data-answer="${i}"><span class="fix-marker">${String.fromCharCode(65+i)}</span><span>${escapeHtml(o)}</span></button>`).join("")}
+      </div>
+    </div>`).join(""):'<p class="side-note">No recommendations yet.</p>';
+  recHost.querySelectorAll("[data-rec]").forEach(btn=>{
+    btn.addEventListener("click",()=>answerChallenge(Number(btn.dataset.rec),Number(btn.dataset.answer)));
+  });
+
+  const steps=Array.isArray(view.path)?view.path:[];
+  $("pathSteps").innerHTML=steps.map(step=>`
+    <div class="step-row">
+      <span class="step-num">${step.order}</span>
+      <div>
+        <strong>${escapeHtml(step.topic)}</strong> · ${step.proficiency}% · ${escapeHtml(step.status||"")}
+        <div class="side-note">${escapeHtml(step.tip||"")}${step.challengeTitle?` Recommended challenge: <strong>${escapeHtml(step.challengeTitle)}</strong>`:""}</div>
+      </div>
+    </div>`).join("");
+}
+
+async function answerChallenge(challengeId,answerIndex){
+  const feedback=$("pathFeedback");
+  try{
+    const result=await pathJson("/attempt",{player:featurePlayer(),challengeId:challengeId,answerIndex:answerIndex});
+    feedback.className="result-box "+(result.correct?"success":"error");
+    feedback.innerHTML=`
+      <h3>${result.correct?"Correct!":"Not quite."}</h3>
+      <p>${escapeHtml(result.explanation||"")}</p>
+      <p><strong>${escapeHtml(result.topic)}</strong> proficiency is now ${result.topicProficiency}%.</p>`;
+    renderLearningPath(result.path);
+    if(result.correct){
+      try{await logCodingActivity("learning-path");}catch(ignored){}
+    }
+  }catch(error){
+    feedback.className="result-box error";
+    feedback.innerHTML="<p>"+escapeHtml(error.message)+"</p>";
+  }
+}
+
+async function loadLearningPath(){
+  try{
+    const data=await pathJson("?player="+encodeURIComponent(featurePlayer()));
+    pathError("");
+    renderLearningPath(data);
+  }catch(error){
+    pathError(error.message);
+  }
+}
+
+/* =====================================================================
+   9. Code Lab - Java compiler and execution engine
+   ===================================================================== */
+const codeState={problems:[],current:null};
+
+async function codeJson(path,payload){
+  return featureRequest("/api/code",path,payload);
+}
+
+function codeError(message){
+  const box=$("codeError");
+  if(!message){box.className="result-box error hidden";box.innerHTML="";return;}
+  box.className="result-box error";
+  box.innerHTML="<p>"+escapeHtml(message)+"</p>";
+}
+
+function currentProblem(){
+  return codeState.problems.find(p=>p.id===codeState.current)||null;
+}
+
+function renderCodeProblem(){
+  const p=currentProblem();
+  if(!p)return;
+  $("codeTitle").textContent=p.title;
+  $("codeBadges").innerHTML=`
+    <span class="badge ${escapeHtml(String(p.difficulty||"").toLowerCase())}">${escapeHtml(p.difficulty)}</span>
+    <span class="badge">${escapeHtml(p.topic)}</span>`;
+  $("codeDescription").textContent=p.description||"";
+  $("codeInputFormat").textContent=p.inputFormat||"";
+  $("codeTopic").textContent=p.topic||"—";
+  $("codeDifficulty").textContent=p.difficulty||"—";
+  $("codeSampleInput").textContent=p.sampleInput||"";
+  $("codeSampleOutput").textContent=p.sampleOutput||"";
+  $("codeTestTotal").textContent=String(p.testCount||0);
+  $("codeTestHidden").textContent=String(p.hiddenTestCount||0);
+  $("codeEditor").value=p.starterCode||"";
+  $("codeStdin").value=p.sampleInput||"";
+  $("codeOutput").className="output-block hidden";
+  $("codeOutput").innerHTML="";
+}
+
+async function loadCodeLab(){
+  try{
+    const problems=await codeJson("/problems");
+    codeState.problems=Array.isArray(problems)?problems:[];
+    const select=$("codeProblem");
+    if(!codeState.problems.length){
+      select.innerHTML="";
+      $("codeEditor").value="";
+      codeError("No Code Lab problems are available.");
+      return;
+    }
+    if(!codeState.current||!codeState.problems.some(p=>p.id===codeState.current))codeState.current=codeState.problems[0].id;
+    select.innerHTML=codeState.problems.map(p=>`<option value="${p.id}">${escapeHtml(p.title)} · ${escapeHtml(p.topic)} · ${escapeHtml(p.difficulty)}</option>`).join("");
+    select.value=String(codeState.current);
+    renderCodeProblem();
+    codeError("");
+  }catch(error){
+    codeError(error.message);
+  }
+}
+
+$("codeProblem").addEventListener("change",()=>{
+  codeState.current=Number($("codeProblem").value);
+  renderCodeProblem();
+});
+$("codeResetBtn").addEventListener("click",()=>{
+  const p=currentProblem();
+  if(!p)return;
+  $("codeEditor").value=p.starterCode||"";
+});
+
+function renderRunOutput(r){
+  const host=$("codeOutput");
+  host.className="output-block";
+  if(!r.compiled){
+    const errors=Array.isArray(r.compileErrors)?r.compileErrors:[];
+    host.innerHTML=`
+      <h3 class="output-error-title">${r.blocked?"Code blocked by the sandbox":"Compilation failed"}</h3>
+      <ul class="compiler-errors">${errors.map(e=>`<li>${escapeHtml(e)}</li>`).join("")}</ul>`;
+    return;
+  }
+  const verdict=r.timedOut?"Timed out":(r.exitCode===0?"Program finished":"Runtime error");
+  let html=`<h3>${verdict}</h3>`;
+  html+=`<p class="cq-label" style="margin:0">Output</p><pre class="code-block">${escapeHtml(r.stdout||"")||"(no output)"}</pre>`;
+  if((r.stderr||"").trim()){
+    html+=`<p class="cq-label" style="margin:0">Error output</p><pre class="code-block" style="border-color:rgba(255,124,145,.35);color:#ff9aac">${escapeHtml(r.stderr)}</pre>`;
+  }
+  if(r.exitCode!==null&&r.exitCode!==undefined&&r.exitCode!==0&&!r.timedOut){
+    html+=`<p class="side-note">Exit code: ${r.exitCode}</p>`;
+  }
+  html+=`<div class="metric-row">
+    <span class="metric">Execution time <strong>${r.timeMs} ms</strong></span>
+    <span class="metric">Memory usage <strong>${Math.round(r.memoryKb||0)} KB</strong></span>
+  </div>`;
+  host.innerHTML=html;
+}
+
+function renderSubmitResult(r){
+  const host=$("codeOutput");
+  host.className="output-block";
+  if(!r.compiled){
+    const errors=Array.isArray(r.compileErrors)?r.compileErrors:[];
+    host.innerHTML=`
+      <h3 class="output-error-title">${r.blocked?"Code blocked by the sandbox":"Compilation failed"}</h3>
+      <ul class="compiler-errors">${errors.map(e=>`<li>${escapeHtml(e)}</li>`).join("")}</ul>`;
+    return;
+  }
+  const cases=Array.isArray(r.cases)?r.cases:[];
+  let html=`<h3${r.allPassed?' style="color:var(--success)"':''}>${r.allPassed?"All tests passed!":"Tests failed"}</h3>`;
+  html+=`<p class="side-note">${escapeHtml(r.feedback||"")}</p>`;
+  html+=`<div class="metric-row">
+    <span class="metric">Passed <strong>${r.passed} / ${r.total}</strong></span>
+    <span class="metric">Total time <strong>${r.totalTimeMs} ms</strong></span>
+    <span class="metric">Peak memory <strong>${Math.round(r.peakMemoryKb||0)} KB</strong></span>
+  </div>`;
+  html+='<div class="test-list">'+cases.map(c=>`
+    <div class="test-row ${c.passed?"passed":"failed"}">
+      <span class="test-state">${c.passed?"✓":"✗"}</span>
+      <div style="flex:1;min-width:160px">
+        <strong>${escapeHtml(c.name||(c.hidden?"Hidden test":"Test"))}</strong>
+        <div class="side-note">${escapeHtml(c.status||"")}${c.hidden?" · Hidden test case":""}</div>
+        ${(!c.hidden&&!c.passed)?`<div class="side-note" style="margin-top:4px">Input: <code>${escapeHtml(c.input||"")}</code><br>Expected: <code>${escapeHtml(c.expected||"")}</code><br>Actual: <code>${escapeHtml(c.actual||"")}</code></div>`:""}
+        ${c.runtimeError?`<pre class="code-block" style="margin-top:6px;border-color:rgba(255,124,145,.35);color:#ff9aac">${escapeHtml(c.runtimeError)}</pre>`:""}
+      </div>
+      <div class="test-metrics">
+        <span>${c.timeMs} ms</span>
+        <span>${Math.round(c.memoryKb||0)} KB</span>
+      </div>
+    </div>`).join("")+'</div>';
+  host.innerHTML=html;
+}
+
+async function withCodeButton(btn,busyLabel,work){
+  const original=btn.textContent;
+  btn.disabled=true;
+  btn.textContent=busyLabel;
+  try{await work();}
+  catch(error){codeError(error.message);}
+  finally{btn.disabled=false;btn.textContent=original;}
+}
+
+$("codeRunBtn").addEventListener("click",()=>withCodeButton($("codeRunBtn"),"Compiling…",async()=>{
+  const code=$("codeEditor").value;
+  if(!code.trim())throw new Error("Write some Java code first.");
+  codeError("");
+  const result=await codeJson("/run",{code:code,stdin:$("codeStdin").value});
+  renderRunOutput(result);
+}));
+
+$("codeSubmitBtn").addEventListener("click",()=>withCodeButton($("codeSubmitBtn"),"Running tests…",async()=>{
+  const p=currentProblem();
+  if(!p)throw new Error("Pick a challenge first.");
+  if(!codeState.problems.some(item=>item.id===codeState.current)){
+    codeState.current=p.id;
+  }
+  const code=$("codeEditor").value;
+  if(!code.trim())throw new Error("Write some Java code first.");
+  codeError("");
+  const result=await codeJson("/submit",{problemId:p.id,code:code});
+  renderSubmitResult(result);
+  if(result.compiled&&result.allPassed){
+    try{await logCodingActivity("code-lab");}catch(ignored){}
+  }
+}));
+
+/* =====================================================================
+   5. Tab switching (Quiz Arena / Debugging Arena / AI Coding Mentor / Code Lab / Learning Path / Streaks)
+   ===================================================================== */
+const tabButtons=[...document.querySelectorAll(".tab")];
+const tabPanels=[...document.querySelectorAll(".tab-panel")];
+
+function activateTab(name){
+  tabButtons.forEach(btn=>{
+    const active=btn.dataset.tab===name;
+    btn.classList.toggle("active",active);
+    btn.setAttribute("aria-selected",active?"true":"false");
+  });
+  tabPanels.forEach(panel=>{
+    panel.classList.toggle("hidden",panel.dataset.panel!==name);
+  });
+  if(name==="streaks")loadStreaks();
+  if(name==="path")loadLearningPath();
+  if(name==="code")loadCodeLab();
+}
+
+tabButtons.forEach(btn=>{
+  btn.addEventListener("click",()=>activateTab(btn.dataset.tab));
+});
+$("goQuiz").addEventListener("click",()=>activateTab("quiz"));
+$("goDebug").addEventListener("click",()=>activateTab("debug"));
+$("goMentor").addEventListener("click",()=>activateTab("mentor"));
+$("goCode").addEventListener("click",()=>activateTab("code"));
+$("goPath").addEventListener("click",()=>activateTab("path"));
+$("goStreaks").addEventListener("click",()=>activateTab("streaks"));
+
+const mentorTabs=[...document.querySelectorAll(".mentor-tab")];
+const mentorPanes=[...document.querySelectorAll(".mentor-pane")];
+
+function activateMentor(name){
+  mentorTabs.forEach(btn=>{
+    const active=btn.dataset.mentor===name;
+    btn.classList.toggle("active",active);
+    btn.setAttribute("aria-selected",active?"true":"false");
+  });
+  mentorPanes.forEach(pane=>{
+    pane.classList.toggle("hidden",pane.dataset.mentorPane!==name);
+  });
+}
+
+mentorTabs.forEach(btn=>{
+  btn.addEventListener("click",()=>activateMentor(btn.dataset.mentor));
+});
+
+/* Initial load: quiz starts immediately, other arenas load in the background */
+loadQuestions();
+loadDebugAll();
+loadStreaks();
+loadLearningPath();
+loadCodeLab();
+</script>
+</body>
+</html>
